@@ -23,22 +23,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
           colors: {
-            emeraldApp: '#008A5E',
-            emeraldDark: '#006B49',
-            emeraldDeep: '#044B34',
-            mintSoft: '#E6F5EF',
-            mintHeader: '#EEF5F1',
-            bgApp: '#F4F7F5',
-            sunflower: '#F4B400',
-            sunflowerAmber: '#D98E04',
-            ink: '#0D2B22',
-            muted: '#5A7168'
+            emeraldApp: 'var(--emerald)',
+            emeraldDark: 'var(--emerald-dark)',
+            emeraldDeep: 'var(--emerald-deep)',
+            mintSoft: 'var(--mint-soft)',
+            mintHeader: 'var(--bg-header)',
+            bgApp: 'var(--bg-app)',
+            sunflower: 'var(--sunflower)',
+            sunflowerAmber: 'var(--sunflower-amber)',
+            ink: 'var(--ink)',
+            muted: 'var(--muted)'
           }
         }
       }
@@ -53,15 +54,75 @@
       --emerald-deep: #044B34;
       --mint-soft: #E6F5EF;
       --sunflower: #F4B400;
+      --sunflower-amber: #D98E04;
       --ink: #0D2B22;
+      --muted: #5A7168;
+      --surface: #FFFFFF;
+      --hero-grad: linear-gradient(135deg, #008F61 0%, #006B49 55%, #044B34 100%);
+      --fab-grad: linear-gradient(145deg, #009B6A, #007550);
+      --outer-bg: #DCE5E0;
       --shadow-card: 0 8px 24px rgba(0, 75, 52, 0.06);
       --shadow-nav: 0 -6px 24px rgba(0, 75, 52, 0.08);
+    }
+    [data-theme="dorado"] {
+      --bg-app: #FFFBF0;
+      --bg-header: #FFF3D1;
+      --emerald: #C88A04;
+      --emerald-dark: #9E6B00;
+      --emerald-deep: #5C3D00;
+      --mint-soft: #FEF0C7;
+      --sunflower: #F4B400;
+      --sunflower-amber: #B45309;
+      --ink: #3B2804;
+      --muted: #7C6640;
+      --surface: #FFFFFF;
+      --hero-grad: linear-gradient(135deg, #E2A208 0%, #B47800 55%, #6B4400 100%);
+      --fab-grad: linear-gradient(145deg, #E8A80D, #B47800);
+      --outer-bg: #ECE3CC;
+      --shadow-card: 0 8px 24px rgba(107, 68, 0, 0.08);
+      --shadow-nav: 0 -6px 24px rgba(107, 68, 0, 0.10);
+    }
+    [data-theme="atardecer"] {
+      --bg-app: #FFF7F2;
+      --bg-header: #FFE9DC;
+      --emerald: #C95B12;
+      --emerald-dark: #9A4109;
+      --emerald-deep: #5C2404;
+      --mint-soft: #FDE5D6;
+      --sunflower: #F7B500;
+      --sunflower-amber: #B9480A;
+      --ink: #361909;
+      --muted: #7B5847;
+      --surface: #FFFFFF;
+      --hero-grad: linear-gradient(135deg, #E06D1F 0%, #B0470C 55%, #642505 100%);
+      --fab-grad: linear-gradient(145deg, #E87424, #B0470C);
+      --outer-bg: #EBDBD2;
+      --shadow-card: 0 8px 24px rgba(100, 37, 5, 0.08);
+      --shadow-nav: 0 -6px 24px rgba(100, 37, 5, 0.10);
+    }
+    [data-theme="noche"] {
+      --bg-app: #101A16;
+      --bg-header: #162620;
+      --emerald: #22C58B;
+      --emerald-dark: #169E6E;
+      --emerald-deep: #0B4A34;
+      --mint-soft: #1C332B;
+      --sunflower: #F7C32E;
+      --sunflower-amber: #E2A208;
+      --ink: #E8F5EF;
+      --muted: #8FA99E;
+      --surface: #182520;
+      --hero-grad: linear-gradient(135deg, #0D6E4E 0%, #094E37 55%, #063123 100%);
+      --fab-grad: linear-gradient(145deg, #22C58B, #118A5F);
+      --outer-bg: #0A110E;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-nav: 0 -6px 24px rgba(0, 0, 0, 0.45);
     }
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: #DCE5E0;
+      background: var(--outer-bg);
       color: var(--ink);
       min-height: 100vh;
       min-height: 100dvh;
@@ -107,11 +168,9 @@
       }
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    .hero-gradient {
-      background: linear-gradient(135deg, #008F61 0%, #006B49 55%, #044B34 100%);
-    }
+    .hero-gradient { background: var(--hero-grad); }
     .card-surface {
-      background: #FFFFFF;
+      background: var(--surface);
       border-radius: 22px;
       box-shadow: var(--shadow-card);
     }
@@ -128,7 +187,7 @@
     }
     .bottom-nav-bar {
       pointer-events: auto;
-      background: #FFFFFF;
+      background: var(--surface);
       border-radius: 26px 26px 0 0;
       box-shadow: var(--shadow-nav);
       padding-bottom: max(10px, env(safe-area-inset-bottom));
@@ -137,9 +196,9 @@
       pointer-events: auto;
       width: 60px; height: 60px;
       border-radius: 9999px;
-      background: linear-gradient(145deg, #009B6A, #007550);
+      background: var(--fab-grad);
       color: #FFFFFF;
-      box-shadow: 0 10px 22px rgba(0, 138, 94, 0.35), 0 0 0 5px #FFFFFF;
+      box-shadow: 0 10px 22px rgba(0, 138, 94, 0.35), 0 0 0 5px var(--surface);
       display: flex; align-items: center; justify-content: center;
       transition: transform 0.15s ease;
     }
@@ -150,9 +209,16 @@
       border-radius: 9999px;
     }
     .modal-backdrop {
-      background: rgba(13, 43, 34, 0.45);
+      background: rgba(13, 43, 34, 0.5);
       backdrop-filter: blur(4px);
     }
+    [data-theme="noche"] .bg-white { background-color: var(--surface) !important; }
+    [data-theme="noche"] .border-slate-100,
+    [data-theme="noche"] .border-slate-200 { border-color: rgba(255,255,255,0.12) !important; }
+    [data-theme="noche"] .bg-slate-100 { background-color: rgba(255,255,255,0.08) !important; }
+    [data-theme="noche"] input,
+    [data-theme="noche"] select,
+    [data-theme="noche"] textarea { color: var(--ink); }
     @keyframes slideUp {
       from { transform: translateY(24px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
@@ -166,7 +232,7 @@
     <div id="view-container" class="app-scroll flex-1 pb-[calc(7.5rem+env(safe-area-inset-bottom))] overflow-y-auto no-scrollbar"></div>
 
     <!-- Fixed Bottom Navigation -->
-    <div id="bottom-nav" class="bottom-nav-wrap">
+    <div id="bottom-nav" class="bottom-nav-wrap" style="display:none;">
       <div class="relative flex flex-col items-center">
         <button id="fab-quick-add" onclick="App.openQuickActionModal()" aria-label="Registro rápido"
           class="fab-btn -mb-8 z-10 text-2xl font-bold">$</button>
@@ -199,6 +265,48 @@
   'use strict';
 
   /* =========================================================================
+   * CONFIGURACIÓN DE SUPABASE
+   * Reemplaza con la Project URL y la Anon Public Key de tu proyecto Supabase
+   * (Settings -> API en el Dashboard de Supabase)
+   * ========================================================================= */
+  const SUPABASE_CONFIG = {
+    url: 'https://vutztccthyodgsoyisdb.supabase.co',
+    anonKey: 'sb_publishable_hEveBs21FV1dzgiAFg1CWQ_zA2ICYzi'
+  };
+
+  function isSupabaseConfigured() {
+    return (
+      SUPABASE_CONFIG.url &&
+      SUPABASE_CONFIG.anonKey &&
+      SUPABASE_CONFIG.url.startsWith('http') &&
+      !SUPABASE_CONFIG.url.includes('TU_SUPABASE_URL') &&
+      !SUPABASE_CONFIG.anonKey.includes('TU_SUPABASE_ANON_KEY')
+    );
+  }
+
+  let supabaseClient = null;
+  if (isSupabaseConfigured() && window.supabase) {
+    supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        storage: window.localStorage
+      }
+    });
+  }
+
+  /* =========================================================================
+   * TEMAS DE GIRASOL
+   * ========================================================================= */
+  const TEMAS = [
+    { id: 'esmeralda', nombre: 'Girasol Esmeralda', desc: 'Verde bosque clásico y pétalos dorados', color: '#008A5E', accent: '#F4B400', meta: '#EEF5F1' },
+    { id: 'dorado', nombre: 'Girasol Dorado', desc: 'Cálido, luminoso y miel', color: '#C88A04', accent: '#F4B400', meta: '#FFF3D1' },
+    { id: 'atardecer', nombre: 'Girasol Atardecer', desc: 'Terracota suave y ámbar', color: '#C95B12', accent: '#F7B500', meta: '#FFE9DC' },
+    { id: 'noche', nombre: 'Girasol Noche', desc: 'Modo oscuro elegante con esmeralda vivo', color: '#22C58B', accent: '#F7C32E', meta: '#162620' }
+  ];
+
+  /* =========================================================================
    * UTILIDADES: Seguridad XSS, Moneda (centavos enteros), Fechas locales
    * ========================================================================= */
   const Utils = {
@@ -214,12 +322,32 @@
     uid(prefix = 'id') {
       return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     },
-    // Parsing flexible de montos ("1,500.50", "1500", "RD$ 3,000.22") -> centavos enteros
+    getInitialsOptions(nombres, apellidos) {
+      const nParts = String(nombres || '').trim().split(/\s+/).filter(Boolean);
+      const aParts = String(apellidos || '').trim().split(/\s+/).filter(Boolean);
+      const set = new Set();
+      if (nParts.length && aParts.length) {
+        set.add((nParts[0][0] + aParts[0][0]).toUpperCase());
+        if (nParts.length > 1) set.add((nParts[0][0] + nParts[1][0]).toUpperCase());
+        if (aParts.length > 1) set.add((nParts[0][0] + aParts[1][0]).toUpperCase());
+        if (nParts.length > 1) set.add((nParts[0][0] + nParts[1][0] + aParts[0][0]).toUpperCase());
+      } else if (nParts.length) {
+        set.add(nParts[0].slice(0, 2).toUpperCase());
+        if (nParts.length > 1) set.add((nParts[0][0] + nParts[1][0]).toUpperCase());
+      } else if (aParts.length) {
+        set.add(aParts[0].slice(0, 2).toUpperCase());
+      }
+      if (!set.size) set.add('GF');
+      return Array.from(set).slice(0, 4);
+    },
+    firstName(nombres) {
+      const s = String(nombres || '').trim().split(/\s+/)[0];
+      return s || 'Usuario';
+    },
     parseAmountToCents(raw) {
       if (raw === null || raw === undefined) return NaN;
       let s = String(raw).trim().replace(/RD\$/gi, '').replace(/\s+/g, '');
       if (!s) return NaN;
-      // Manejar comas y puntos
       if (s.includes(',') && s.includes('.')) {
         if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
           s = s.replace(/\./g, '').replace(',', '.');
@@ -249,7 +377,6 @@
       const sign = isNeg ? '-' : (showSign && c > 0 ? '+' : '');
       return `${sign}${prefix}${formatted}`;
     },
-    // Fecha local YYYY-MM-DD sin desfase UTC
     todayISO() {
       const d = new Date();
       const y = d.getFullYear();
@@ -266,6 +393,12 @@
       const m = Number(parts[1]) - 1;
       const d = Number(parts[2]);
       return `${d} de ${months[m] || ''} ${y}`;
+    },
+    formatDateTimeES(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d)) return '';
+      return d.toLocaleString('es-DO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
     },
     daysInCurrentMonth() {
       const d = new Date();
@@ -291,22 +424,18 @@
     sunflowerSVG(size = 38) {
       return `
       <svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Girasol Finanzas">
-        <!-- 4 hojas verdes esmeralda -->
         <path d="M22 22 C8 14, 6 28, 18 34 C24 30, 26 26, 22 22Z" fill="#0E8F63"/>
         <path d="M78 22 C92 14, 94 28, 82 34 C76 30, 74 26, 78 22Z" fill="#0E8F63"/>
         <path d="M22 78 C8 86, 6 72, 18 66 C24 70, 26 74, 22 78Z" fill="#008A5E"/>
         <path d="M78 78 C92 86, 94 72, 82 66 C76 70, 74 74, 78 78Z" fill="#008A5E"/>
-        <!-- Puntas ámbar alternadas -->
         ${Array.from({length: 8}).map((_, i) => {
           const ang = i * 45 + 22.5;
           return `<path d="M50 8 L58 28 L50 32 L42 28 Z" fill="#D98E04" transform="rotate(${ang} 50 50)"/>`;
         }).join('')}
-        <!-- Pétalos amarillos dorados principales -->
         ${Array.from({length: 8}).map((_, i) => {
           const ang = i * 45;
           return `<path d="M50 4 C59 18, 60 32, 50 37 C40 32, 41 18, 50 4Z" fill="#F4B400" transform="rotate(${ang} 50 50)"/>`;
         }).join('')}
-        <!-- Centro marrón con espiral geométrica -->
         <circle cx="50" cy="50" r="20" fill="#5D3A1A"/>
         <circle cx="50" cy="50" r="15.5" fill="#4A2D12"/>
         <circle cx="50" cy="50" r="11" fill="none" stroke="#8B5A2B" stroke-width="1.8" stroke-dasharray="2.5 2.5"/>
@@ -363,7 +492,18 @@
         piggy: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2z"/><circle cx="13" cy="11" r="0.8" fill="currentColor"/></svg>`,
         layers: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
         download: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
-        upload: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`
+        upload: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
+        user: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+        palette: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
+        chat: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
+        shield: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+        logout: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`,
+        tag: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
+        send: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+        cloud: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>`,
+        cloudOff: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.61 16.95A5 5 0 0018 10h-1.26a8 8 0 00-7.05-6M5 5a8 8 0 004 15h9a5 5 0 001.7-.3"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
+        chevronRight: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`,
+        check: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
       };
       return map[name] || '';
     }
@@ -376,22 +516,19 @@
     constructor({ id, nombre, tipo, alias, ultimoAcceso }) {
       this.id = id || Utils.uid('cta');
       this.nombre = String(nombre || 'Cuenta').trim();
-      this.tipo = tipo; // 'principal' | 'corriente' | 'ahorro'
+      this.tipo = tipo;
       this.alias = String(alias || String(Math.floor(1000 + Math.random() * 9000))).slice(0, 4);
       this.ultimoAcceso = ultimoAcceso || Date.now();
     }
-
     obtenerMovimientos(todosLosMovimientos) {
       return todosLosMovimientos
         .filter(m => m.cuentaId === this.id)
         .sort((a, b) => (b.fecha.localeCompare(a.fecha)) || ((b.createdAt || 0) - (a.createdAt || 0)));
     }
-
     calcularBalanceCents(todosLosMovimientos) {
-      const movs = this.obtenerMovimientos(todosLosMovimientos);
-      return movs.reduce((acc, m) => acc + (m.tipo === 'ingreso' ? m.montoCents : -m.montoCents), 0);
+      return this.obtenerMovimientos(todosLosMovimientos)
+        .reduce((acc, m) => acc + (m.tipo === 'ingreso' ? m.montoCents : -m.montoCents), 0);
     }
-
     calcularIngresosCents(todosLosMovimientos, { excluirTransferencias = false, desde = null, hasta = null } = {}) {
       return this.obtenerMovimientos(todosLosMovimientos).reduce((acc, m) => {
         if (m.tipo !== 'ingreso') return acc;
@@ -401,7 +538,6 @@
         return acc + m.montoCents;
       }, 0);
     }
-
     calcularGastosCents(todosLosMovimientos, { excluirTransferencias = false, desde = null, hasta = null } = {}) {
       return this.obtenerMovimientos(todosLosMovimientos).reduce((acc, m) => {
         if (m.tipo !== 'gasto') return acc;
@@ -411,32 +547,20 @@
         return acc + m.montoCents;
       }, 0);
     }
-
     toJSON() {
-      return {
-        id: this.id,
-        nombre: this.nombre,
-        tipo: this.tipo,
-        alias: this.alias,
-        ultimoAcceso: this.ultimoAcceso
-      };
+      return { id: this.id, nombre: this.nombre, tipo: this.tipo, alias: this.alias, ultimoAcceso: this.ultimoAcceso };
     }
   }
 
   class CuentaPrincipal extends Cuenta {
-    constructor(data) {
-      super({ ...data, tipo: 'principal' });
-    }
-    // Consolida TODOS los movimientos de todas las cuentas
+    constructor(data) { super({ ...data, tipo: 'principal' }); }
     obtenerMovimientos(todosLosMovimientos) {
       return [...todosLosMovimientos]
         .sort((a, b) => (b.fecha.localeCompare(a.fecha)) || ((b.createdAt || 0) - (a.createdAt || 0)));
     }
-    // Balance neto consolidado (transferencias internas se netean a 0)
     calcularBalanceCents(todosLosMovimientos) {
       return todosLosMovimientos.reduce((acc, m) => acc + (m.tipo === 'ingreso' ? m.montoCents : -m.montoCents), 0);
     }
-    // KPIs de ingresos/gastos excluyen transferencias internas por defecto
     calcularIngresosCents(todosLosMovimientos, { excluirTransferencias = true, desde = null, hasta = null } = {}) {
       return super.calcularIngresosCents(todosLosMovimientos, { excluirTransferencias, desde, hasta });
     }
@@ -446,9 +570,7 @@
   }
 
   class CuentaCorriente extends Cuenta {
-    constructor(data) {
-      super({ ...data, tipo: 'corriente' });
-    }
+    constructor(data) { super({ ...data, tipo: 'corriente' }); }
   }
 
   class CuentaAhorro extends Cuenta {
@@ -463,11 +585,9 @@
         esPrincipal: Boolean(g.esPrincipal)
       })) : [];
     }
-
     obtenerMetaPrincipal() {
       return this.metas.find(m => m.esPrincipal) || this.metas[0] || null;
     }
-
     calcularProgresoMeta(meta, balanceCents) {
       if (!meta || meta.montoObjetivoCents <= 0) {
         return { pct: 0, faltanteCents: 0, ahorradoCents: 0, aportesRestantes: null, fechaEstimada: null };
@@ -487,7 +607,6 @@
       }
       return { pct, faltanteCents, ahorradoCents, aportesRestantes, fechaEstimada };
     }
-
     toJSON() {
       return { ...super.toJSON(), metas: this.metas };
     }
@@ -500,72 +619,21 @@
   }
 
   /* =========================================================================
-   * ESTADO, PERSISTENCIA (localStorage) Y DATOS DEMO
+   * CLAVES DE STORAGE Y CATEGORÍAS POR DEFECTO
    * ========================================================================= */
-  const STORAGE_KEY = 'girasol_finanzas_state_v1';
-
+  const LEGACY_STORAGE_KEY = 'girasol_finanzas_state_v1';
+  const SESSION_PROFILE_KEY = 'girasol_profile_cache_v1';
   const CATEGORIAS_INGRESO = ['Salario', 'Transferencia', 'Intereses', 'Ventas', 'Otros'];
-  const CATEGORIAS_GASTO = ['Alimentación', 'Transporte', 'Servicios', 'Impuestos', 'Ocio', 'Salud', 'Compras', 'Otros'];
+  const DEFAULT_CATEGORIAS_GASTO = ['Alimentación', 'Transporte', 'Servicios', 'Impuestos', 'Ocio', 'Salud', 'Compras', 'Otros'];
 
-  function createDemoState() {
-    const today = Utils.todayISO();
-    const ym = today.slice(0, 7);
-    const ctaPrincipal = new CuentaPrincipal({ id: 'cta_principal', nombre: 'Cuenta Principal', alias: '0001', ultimoAcceso: Date.now() - 5000 });
-    const ctaAhorro = new CuentaAhorro({
-      id: 'cta_ahorro',
-      nombre: 'Cuenta de Ahorro',
-      alias: '2194',
-      ultimoAcceso: Date.now(),
-      metas: [
-        {
-          id: 'meta_emergencia',
-          nombre: 'Fondo de Emergencia',
-          montoObjetivoCents: 1500000, // RD$ 15,000.00
-          montoFijoGuardarCents: 150000, // RD$ 1,500.00
-          frecuenciaFijo: 'quincenal',
-          esPrincipal: true
-        }
-      ]
-    });
-    const ctaCorriente = new CuentaCorriente({
-      id: 'cta_corriente',
-      nombre: 'Gastos Diarios',
-      alias: '8842',
-      ultimoAcceso: Date.now() - 2000
-    });
-
-    // Cuenta de Ahorro suma EXACTAMENTE RD$ 3,000.22 (1500.00 + 0.25 - 0.03 + 1500.00)
-    const movimientos = [
-      { id: 'm1', cuentaId: 'cta_ahorro', tipo: 'ingreso', esFijo: false, esTransferencia: false, nombre: 'Desde Otro Banco', categoria: 'Transferencia', montoCents: 150000, fecha: '2026-12-17', createdAt: 1765972800000 },
-      { id: 'm2', cuentaId: 'cta_ahorro', tipo: 'gasto', esFijo: false, esTransferencia: false, nombre: 'Retención 10% DGII', categoria: 'Impuestos', montoCents: 3, fecha: '2026-11-30', createdAt: 1764504000000 },
-      { id: 'm3', cuentaId: 'cta_ahorro', tipo: 'ingreso', esFijo: false, esTransferencia: false, nombre: 'Pago de Intereses', categoria: 'Intereses', montoCents: 25, fecha: '2026-11-30', createdAt: 1764503000000 },
-      { id: 'm4', cuentaId: 'cta_ahorro', tipo: 'ingreso', esFijo: false, esTransferencia: false, nombre: 'Desde Otro Banco', categoria: 'Transferencia', montoCents: 150000, fecha: '2026-11-27', createdAt: 1764244800000 },
-      // Cuenta corriente para probar el planificador
-      { id: 'm5', cuentaId: 'cta_corriente', tipo: 'ingreso', esFijo: true, esTransferencia: false, nombre: 'Nómina quincenal', categoria: 'Salario', montoCents: 1850000, fecha: `${ym}-01`, createdAt: Date.now() - 86400000 * 5 },
-      { id: 'm6', cuentaId: 'cta_corriente', tipo: 'gasto', esFijo: true, esTransferencia: false, nombre: 'Internet y Móvil', categoria: 'Servicios', montoCents: 245000, fecha: `${ym}-05`, createdAt: Date.now() - 86400000 * 4 },
-      { id: 'm7', cuentaId: 'cta_corriente', tipo: 'gasto', esFijo: false, esTransferencia: false, nombre: 'Supermercado', categoria: 'Alimentación', montoCents: 320000, fecha: `${ym}-10`, createdAt: Date.now() - 86400000 * 2 },
-      { id: 'm8', cuentaId: 'cta_corriente', tipo: 'gasto', esFijo: false, esTransferencia: false, nombre: 'Combustible', categoria: 'Transporte', montoCents: 125000, fecha: today, createdAt: Date.now() - 3600000 }
-    ];
-
-    return {
-      cuentas: [ctaPrincipal.toJSON(), ctaAhorro.toJSON(), ctaCorriente.toJSON()],
-      movimientos,
-      ultimaCuentaId: 'cta_ahorro',
-      ocultarSaldos: false,
-      planificador: {
-        origen: 'cta_corriente', // 'todas' | accountId | 'manual'
-        montoAsignadoCents: 1500000, // RD$ 15,000.00
-        reservaAhorroCents: 200000,  // RD$ 2,000.00
-        periodoBase: 'mensual',      // 'diario' | 'semanal' | 'mensual' | 'anual'
-        usarDiasRealesMes: true
-      }
-    };
-  }
+  function userCacheKey(userId) { return `girasol_offline_data_${userId}`; }
+  function userDirtyKey(userId) { return `girasol_offline_dirty_${userId}`; }
 
   function createEmptyState() {
     return {
       cuentas: [new CuentaPrincipal({ id: 'cta_principal', nombre: 'Cuenta Principal', alias: '0001' }).toJSON()],
       movimientos: [],
+      categoriasGasto: [...DEFAULT_CATEGORIAS_GASTO],
       ultimaCuentaId: 'cta_principal',
       ocultarSaldos: false,
       planificador: {
@@ -578,45 +646,336 @@
     };
   }
 
+  function ensureStateDefaults(s) {
+    const base = createEmptyState();
+    if (!s || typeof s !== 'object') return base;
+    if (!Array.isArray(s.cuentas) || !s.cuentas.length) s.cuentas = base.cuentas;
+    if (!Array.isArray(s.movimientos)) s.movimientos = [];
+    if (!Array.isArray(s.categoriasGasto) || !s.categoriasGasto.length) {
+      s.categoriasGasto = [...DEFAULT_CATEGORIAS_GASTO];
+    }
+    if (!s.planificador || typeof s.planificador !== 'object') s.planificador = base.planificador;
+    if (typeof s.ocultarSaldos !== 'boolean') s.ocultarSaldos = false;
+    return s;
+  }
+
+  /* =========================================================================
+   * APLICACIÓN PRINCIPAL
+   * ========================================================================= */
   const App = {
+    sessionUser: null,
+    profile: null, // { id, nombres, apellidos, iniciales, email, role, tema }
     state: null,
     cuentasObj: [],
     currentTab: 'inicio',
-    subview: null, // null | { type: 'detalle', cuentaId } | { type: 'historial', cuentaId }
+    subview: null, // null | { type: 'detalle'|'historial'|'cuenta'|'temas'|'soporte'|'reportes'|'categorias', cuentaId?, userId? }
+    authMode: 'login', // 'login' | 'register' | 'verify'
+    pendingReg: { nombres: '', apellidos: '', iniciales: '', email: '' },
+    isOnline: navigator.onLine,
+    syncStatus: 'idle', // 'idle' | 'syncing' | 'synced' | 'offline' | 'error'
+    syncTimer: null,
+    supportMessages: [],
+    supportThreads: [], // Para admin: lista de perfiles con mensajes
+    supportChannel: null,
+    activeReportUserId: null,
+
     historialFilters: {
-      search: '',
-      preset: 'todo',
-      desde: '',
-      hasta: '',
-      tipo: 'todos', // 'todos' | 'ingreso' | 'gasto'
-      fijeza: 'todos' // 'todos' | 'fijo' | 'variable'
+      search: '', preset: 'todo', desde: '', hasta: '', tipo: 'todos', fijeza: 'todos'
     },
 
-    init() {
-      this.loadState();
+    async init() {
       this.registerManifestAndSW();
+      window.addEventListener('online', () => this.handleOnline());
+      window.addEventListener('offline', () => this.handleOffline());
+
+      if (!supabaseClient) {
+        // Modo sin configurar Supabase todavía: mostrar pantalla de configuración/login
+        this.applyTheme(localStorage.getItem('girasol_last_theme') || 'esmeralda');
+        this.render();
+        return;
+      }
+
+      // Cargar perfil cacheado para arranque instantáneo offline
+      try {
+        const cachedProf = JSON.parse(localStorage.getItem(SESSION_PROFILE_KEY) || 'null');
+        if (cachedProf && cachedProf.id) {
+          this.profile = cachedProf;
+          this.applyTheme(cachedProf.tema || 'esmeralda');
+        }
+      } catch (_) {}
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session && session.user) {
+        await this.onUserAuthenticated(session.user, { isNewRegistration: false });
+      } else {
+        this.sessionUser = null;
+        this.profile = null;
+        this.applyTheme(localStorage.getItem('girasol_last_theme') || 'esmeralda');
+        this.render();
+      }
+
+      supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'SIGNED_OUT') {
+          this.cleanupAfterLogout();
+          this.render();
+        } else if (event === 'SIGNED_IN' && session?.user && !this.sessionUser) {
+          const isNewReg = localStorage.getItem('girasol_pending_migration') === '1';
+          localStorage.removeItem('girasol_pending_migration');
+          if (window.location.hash && window.location.hash.includes('access_token')) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+          await this.onUserAuthenticated(session.user, { isNewRegistration: isNewReg });
+          if (isNewReg) this.toast('¡Correo verificado y cuenta lista!');
+        }
+      });
+    },
+
+    applyTheme(temaId) {
+      const valid = TEMAS.find(t => t.id === temaId) ? temaId : 'esmeralda';
+      document.documentElement.setAttribute('data-theme', valid);
+      const tObj = TEMAS.find(t => t.id === valid);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme && tObj) metaTheme.setAttribute('content', tObj.meta);
+      localStorage.setItem('girasol_last_theme', valid);
+    },
+
+    async handleOnline() {
+      this.isOnline = true;
+      if (this.sessionUser) {
+        this.toast('Conexión recuperada. Sincronizando...');
+        await this.syncWithCloud();
+      }
       this.render();
     },
 
-    loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.cuentas) && Array.isArray(parsed.movimientos)) {
-            this.state = parsed;
-            this.hydrateAll();
-            return;
-          }
-        }
-      } catch (e) {
-        console.warn('No se pudo leer localStorage, cargando demo.', e);
-      }
-      this.state = createDemoState();
-      this.saveState();
-      this.hydrateAll();
+    handleOffline() {
+      this.isOnline = false;
+      this.syncStatus = 'offline';
+      this.toast('Sin conexión. Trabajando en modo offline.', 'warn');
+      this.render();
     },
 
+    /* ---------------- AUTENTICACIÓN Y MIGRACIÓN ---------------- */
+    async onUserAuthenticated(user, { isNewRegistration = false } = {}) {
+      this.sessionUser = user;
+      await this.loadProfile(user);
+      this.applyTheme(this.profile?.tema || 'esmeralda');
+
+      // Migración única de datos locales previos al registrarse
+      let migrated = false;
+      if (isNewRegistration) {
+        migrated = await this.migrateLegacyLocalDataIfPresent(user.id);
+      }
+
+      if (!migrated) {
+        await this.loadUserData(user.id);
+      }
+
+      this.subview = null;
+      this.currentTab = 'inicio';
+      this.render();
+    },
+
+    async loadProfile(user) {
+      const meta = user.user_metadata || {};
+      const fallback = {
+        id: user.id,
+        nombres: meta.nombres || '',
+        apellidos: meta.apellidos || '',
+        iniciales: (meta.iniciales || Utils.getInitialsOptions(meta.nombres, meta.apellidos)[0] || 'GF').toUpperCase(),
+        email: user.email || '',
+        role: 'normal',
+        tema: localStorage.getItem('girasol_last_theme') || 'esmeralda'
+      };
+
+      if (this.isOnline && supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('profiles')
+            .select('*')
+            .eq('id', user.id)
+            .single();
+          if (!error && data) {
+            this.profile = {
+              id: data.id,
+              nombres: data.nombres || fallback.nombres,
+              apellidos: data.apellidos || fallback.apellidos,
+              iniciales: (data.iniciales || fallback.iniciales).toUpperCase(),
+              email: data.email || fallback.email,
+              role: data.role === 'admin' ? 'admin' : 'normal',
+              tema: data.tema || fallback.tema
+            };
+            localStorage.setItem(SESSION_PROFILE_KEY, JSON.stringify(this.profile));
+            return;
+          }
+        } catch (err) {
+          console.warn('No se pudo cargar perfil remoto, usando caché.', err);
+        }
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(SESSION_PROFILE_KEY) || 'null');
+        if (cached && cached.id === user.id) {
+          this.profile = cached;
+          return;
+        }
+      } catch (_) {}
+      this.profile = fallback;
+      localStorage.setItem(SESSION_PROFILE_KEY, JSON.stringify(this.profile));
+    },
+
+    // Lee si hay datos previos en localStorage (v1), los carga, los sube a Supabase y BORRA el archivo local antiguo
+    async migrateLegacyLocalDataIfPresent(userId) {
+      try {
+        const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (!legacyRaw) return false;
+        const parsed = JSON.parse(legacyRaw);
+        if (!parsed || !Array.isArray(parsed.cuentas)) return false;
+
+        this.state = ensureStateDefaults(parsed);
+        this.hydrateAll();
+        localStorage.setItem(userCacheKey(userId), JSON.stringify(this.state));
+
+        if (this.isOnline && supabaseClient) {
+          const { error } = await supabaseClient.from('user_app_data').upsert({
+            user_id: userId,
+            data: this.state,
+            updated_at: new Date().toISOString()
+          });
+          if (!error) {
+            // Solo borramos el archivo local antiguo si se subió correctamente a la nube
+            localStorage.removeItem(LEGACY_STORAGE_KEY);
+            localStorage.removeItem(userDirtyKey(userId));
+            this.syncStatus = 'synced';
+            this.toast('¡Tus datos locales se migraron a la nube sin duplicados!');
+            return true;
+          }
+        }
+        // Si no había red en ese instante, marcamos pendiente y borramos el legacy
+        localStorage.setItem(userDirtyKey(userId), '1');
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+        this.syncStatus = 'offline';
+        this.toast('Datos locales cargados. Se subirán a la nube al volver a tener conexión.', 'warn');
+        return true;
+      } catch (e) {
+        console.warn('Error migrando datos locales:', e);
+        return false;
+      }
+    },
+
+    async loadUserData(userId) {
+      // 1. Cargar caché local primero (offline-first)
+      let localData = null;
+      try {
+        const raw = localStorage.getItem(userCacheKey(userId));
+        if (raw) localData = ensureStateDefaults(JSON.parse(raw));
+      } catch (_) {}
+
+      const isDirty = localStorage.getItem(userDirtyKey(userId)) === '1';
+
+      if (localData) {
+        this.state = localData;
+        this.hydrateAll();
+      } else {
+        this.state = createEmptyState();
+        this.hydrateAll();
+      }
+
+      // 2. Sincronizar con Supabase si hay conexión
+      if (this.isOnline && supabaseClient) {
+        if (isDirty) {
+          await this.pushDataToCloud(userId);
+        } else {
+          await this.pullDataFromCloud(userId);
+        }
+      } else {
+        this.syncStatus = 'offline';
+      }
+    },
+
+    async pullDataFromCloud(userId) {
+      this.syncStatus = 'syncing';
+      try {
+        const { data, error } = await supabaseClient
+          .from('user_app_data')
+          .select('data')
+          .eq('user_id', userId)
+          .maybeSingle();
+        if (error) throw error;
+        if (data && data.data && Object.keys(data.data).length) {
+          this.state = ensureStateDefaults(data.data);
+          this.hydrateAll();
+          localStorage.setItem(userCacheKey(userId), JSON.stringify(this.state));
+        } else {
+          // Primera vez en la nube: crear registro inicial
+          await this.pushDataToCloud(userId);
+        }
+        this.syncStatus = 'synced';
+      } catch (e) {
+        console.warn('Error descargando datos:', e);
+        this.syncStatus = this.isOnline ? 'error' : 'offline';
+      }
+    },
+
+    async pushDataToCloud(userId) {
+      if (!this.isOnline || !supabaseClient) {
+        localStorage.setItem(userDirtyKey(userId), '1');
+        this.syncStatus = 'offline';
+        return;
+      }
+      this.syncStatus = 'syncing';
+      try {
+        const payload = {
+          user_id: userId,
+          data: this.state,
+          updated_at: new Date().toISOString()
+        };
+        const { error } = await supabaseClient.from('user_app_data').upsert(payload);
+        if (error) throw error;
+        localStorage.removeItem(userDirtyKey(userId));
+        this.syncStatus = 'synced';
+      } catch (e) {
+        console.warn('Error subiendo datos:', e);
+        localStorage.setItem(userDirtyKey(userId), '1');
+        this.syncStatus = this.isOnline ? 'error' : 'offline';
+      }
+    },
+
+    async syncWithCloud() {
+      if (!this.sessionUser || !this.isOnline || !supabaseClient) return;
+      const isDirty = localStorage.getItem(userDirtyKey(this.sessionUser.id)) === '1';
+      if (isDirty) {
+        await this.pushDataToCloud(this.sessionUser.id);
+      } else {
+        await this.pullDataFromCloud(this.sessionUser.id);
+      }
+      this.render();
+    },
+
+    cleanupAfterLogout() {
+      if (this.supportChannel && supabaseClient) {
+        supabaseClient.removeChannel(this.supportChannel);
+        this.supportChannel = null;
+      }
+      this.sessionUser = null;
+      this.profile = null;
+      this.state = null;
+      this.cuentasObj = [];
+      this.subview = null;
+      this.authMode = 'login';
+      localStorage.removeItem(SESSION_PROFILE_KEY);
+    },
+
+    async logout() {
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
+      this.cleanupAfterLogout();
+      this.toast('Sesión cerrada');
+      this.render();
+    },
+
+    /* ---------------- HIDRATACIÓN Y GUARDADO LOCAL + NUBE ---------------- */
     hydrateAll() {
       this.cuentasObj = this.state.cuentas.map(hydrateCuenta);
       if (!this.cuentasObj.some(c => c.id === this.state.ultimaCuentaId)) {
@@ -625,28 +984,38 @@
     },
 
     saveState() {
+      if (!this.state || !this.sessionUser) return;
       try {
         this.state.cuentas = this.cuentasObj.length ? this.cuentasObj.map(c => c.toJSON()) : this.state.cuentas;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        localStorage.setItem(userCacheKey(this.sessionUser.id), JSON.stringify(this.state));
+        localStorage.setItem(userDirtyKey(this.sessionUser.id), '1');
+
+        clearTimeout(this.syncTimer);
+        if (this.isOnline && supabaseClient) {
+          this.syncTimer = setTimeout(() => {
+            this.pushDataToCloud(this.sessionUser.id);
+          }, 900);
+        } else {
+          this.syncStatus = 'offline';
+        }
       } catch (e) {
-        this.toast('Error al guardar en localStorage', 'error');
+        this.toast('Error al guardar localmente', 'error');
       }
     },
 
-    getCuenta(id) {
-      return this.cuentasObj.find(c => c.id === id) || null;
+    getCategoriasGasto() {
+      return (this.state && Array.isArray(this.state.categoriasGasto) && this.state.categoriasGasto.length)
+        ? this.state.categoriasGasto
+        : DEFAULT_CATEGORIAS_GASTO;
     },
 
-    getPrincipal() {
-      return this.cuentasObj.find(c => c.tipo === 'principal') || null;
-    },
-
+    getCuenta(id) { return this.cuentasObj.find(c => c.id === id) || null; },
+    getPrincipal() { return this.cuentasObj.find(c => c.tipo === 'principal') || null; },
     getTotalAhorradoCents() {
       return this.cuentasObj
         .filter(c => c.tipo === 'ahorro')
         .reduce((sum, c) => sum + c.calcularBalanceCents(this.state.movimientos), 0);
     },
-
     getAllMetas() {
       const list = [];
       for (const c of this.cuentasObj) {
@@ -659,25 +1028,20 @@
       }
       return list;
     },
-
     getMetaFavorita() {
       const all = this.getAllMetas();
       return all.find(x => x.meta.esPrincipal) || all[0] || null;
     },
-
     setMetaFavorita(cuentaId, metaId) {
       for (const c of this.cuentasObj) {
         if (c.tipo === 'ahorro') {
-          for (const m of c.metas) {
-            m.esPrincipal = (c.id === cuentaId && m.id === metaId);
-          }
+          for (const m of c.metas) m.esPrincipal = (c.id === cuentaId && m.id === metaId);
         }
       }
       this.saveState();
       this.toast('Meta principal actualizada');
       this.render();
     },
-
     toggleHideBalances() {
       this.state.ocultarSaldos = !this.state.ocultarSaldos;
       this.saveState();
@@ -716,16 +1080,24 @@
       if (sc) sc.scrollTop = 0;
     },
 
+    openMenuSub(type) {
+      this.subview = { type };
+      this.render();
+      if (type === 'soporte') this.loadSupportMessages(this.sessionUser?.id);
+      if (type === 'reportes') this.loadAdminReportThreads();
+    },
+
     goBack() {
       if (this.subview?.type === 'historial') {
         this.subview = { type: 'detalle', cuentaId: this.subview.cuentaId };
+      } else if (this.subview?.type === 'reportes' && this.activeReportUserId) {
+        this.activeReportUserId = null;
       } else {
         this.subview = null;
       }
       this.render();
     },
 
-    /* ---------------- PWA SERVICE WORKER ---------------- */
     registerManifestAndSW() {
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         navigator.serviceWorker.register('./sw.js').catch((err) => {
@@ -742,7 +1114,7 @@
       el.className = `${bg} px-4 py-2.5 rounded-2xl text-sm font-semibold shadow-lg text-center animate-slide-up`;
       el.textContent = msg;
       root.appendChild(el);
-      setTimeout(() => el.remove(), 2600);
+      setTimeout(() => el.remove(), 2900);
     },
 
     openModal(html) {
@@ -768,12 +1140,11 @@
         ? this.cuentasObj.filter(c => c.tipo !== 'principal').reduce((s, c) => s + c.calcularBalanceCents(this.state.movimientos), 0)
         : (p.origen === 'manual' ? p.montoAsignadoCents : (this.getCuenta(p.origen)?.calcularBalanceCents(this.state.movimientos) || 0));
 
-      const montoBase = p.origen === 'manual' ? p.montoAsignadoCents : Math.max(0, p.montoAsignadoCents);
+      const montoBase = Math.max(0, p.montoAsignadoCents);
       const excesoSobreDisponible = p.origen !== 'manual' && montoBase > disponibleOrigenCents;
       const gastablePeriodoCents = Math.max(0, montoBase - p.reservaAhorroCents);
       const reservaCubreTodo = montoBase > 0 && p.reservaAhorroCents >= montoBase;
 
-      // Convertir presupuesto gastable del período base a diario/semanal/mensual/anual con razones consistentes
       let diarioCents = 0;
       if (p.periodoBase === 'diario') diarioCents = gastablePeriodoCents;
       else if (p.periodoBase === 'semanal') diarioCents = Math.round(gastablePeriodoCents / 7);
@@ -784,7 +1155,6 @@
       const mensualCents = diarioCents * daysInMonth;
       const anualCents = diarioCents * 365;
 
-      // Gastos reales del mes actual (excluyendo transferencias)
       const { start, end } = Utils.currentMonthRange();
       const movsMes = this.state.movimientos.filter(m =>
         m.tipo === 'gasto' && !m.esTransferencia && m.fecha >= start && m.fecha <= end &&
@@ -807,7 +1177,6 @@
       if (consumoPct > 100) { estado = 'Excedido'; estadoColor = 'red'; }
       else if (consumoPct > ritmoEsperadoPct + 10) { estado = 'Atención'; estadoColor = 'amber'; }
 
-      // Por categoría
       const catMap = {};
       for (const m of movsMes) {
         catMap[m.categoria || 'Otros'] = (catMap[m.categoria || 'Otros'] || 0) + m.montoCents;
@@ -828,7 +1197,13 @@
       const container = document.getElementById('view-container');
       const nav = document.getElementById('bottom-nav');
 
-      // Update nav active states
+      // Sin sesión -> Pantalla de Login / Registro / Verificación
+      if (!this.sessionUser) {
+        if (nav) nav.style.display = 'none';
+        container.innerHTML = this.renderAuthView();
+        return;
+      }
+
       document.querySelectorAll('.nav-item').forEach(btn => {
         const isActive = !this.subview && btn.dataset.tab === this.currentTab;
         btn.className = `nav-item flex flex-col items-center gap-1 py-1 transition-colors ${isActive ? 'text-emeraldApp font-bold' : 'text-slate-400 font-medium'}`;
@@ -843,6 +1218,18 @@
       } else if (this.subview?.type === 'historial') {
         container.innerHTML = this.renderHistorialView(this.subview.cuentaId);
         this.bindHistorialInputs();
+      } else if (this.subview?.type === 'cuenta') {
+        container.innerHTML = this.renderCuentaSettingsView();
+      } else if (this.subview?.type === 'temas') {
+        container.innerHTML = this.renderTemasView();
+      } else if (this.subview?.type === 'categorias') {
+        container.innerHTML = this.renderCategoriasView();
+      } else if (this.subview?.type === 'soporte') {
+        container.innerHTML = this.renderSoporteView();
+        this.scrollChatBottom();
+      } else if (this.subview?.type === 'reportes') {
+        container.innerHTML = this.renderReportesAdminView();
+        this.scrollChatBottom();
       } else if (this.currentTab === 'inicio') {
         container.innerHTML = this.renderInicioView();
         this.bindWidgetDots();
@@ -851,9 +1238,262 @@
       } else if (this.currentTab === 'planificador') {
         container.innerHTML = this.renderPlanificadorView();
       } else {
-        // Tab Menú: completamente EN BLANCO en esta primera versión
-        container.innerHTML = `<div class="min-h-[80dvh] bg-bgApp"></div>`;
+        container.innerHTML = this.renderMenuView();
       }
+    },
+
+    /* ---------------- VISTA AUTH: LOGIN / REGISTRO / CÓDIGO OTP ---------------- */
+    renderAuthView() {
+      const configured = isSupabaseConfigured();
+      const hasLegacy = Boolean(localStorage.getItem(LEGACY_STORAGE_KEY));
+
+      let cardHTML = '';
+      if (!configured) {
+        cardHTML = `
+          <div class="card-surface p-5 space-y-3 border border-amber-300">
+            <h2 class="text-lg font-extrabold text-ink">Conecta Supabase para empezar</h2>
+            <p class="text-xs text-muted leading-relaxed">
+              Abre <code class="font-bold bg-mintSoft px-1 rounded">index.html</code> y coloca tu
+              <strong>SUPABASE_CONFIG.url</strong> y <strong>SUPABASE_CONFIG.anonKey</strong> desde el Dashboard de Supabase (Settings → API).
+            </p>
+            <p class="text-xs text-muted leading-relaxed">
+              Luego ejecuta el archivo <code class="font-bold bg-mintSoft px-1 rounded">supabase_setup.sql</code> en el SQL Editor para crear las tablas de perfiles, datos en la nube y soporte técnico.
+            </p>
+          </div>`;
+      } else if (this.authMode === 'login') {
+        cardHTML = `
+          <form onsubmit="App.handleLogin(event)" class="card-surface p-5 space-y-3.5">
+            <div>
+              <h2 class="text-xl font-extrabold text-ink">Iniciar sesión</h2>
+              <p class="text-xs text-muted mt-0.5">Sincroniza tus finanzas entre todos tus dispositivos</p>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Correo electrónico</label>
+              <input id="auth-email" required type="email" autocomplete="email" placeholder="tu@correo.com"
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm font-semibold bg-bgApp outline-none focus:ring-2 focus:ring-emeraldApp/30">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Contraseña</label>
+              <input id="auth-pass" required type="password" autocomplete="current-password" placeholder="••••••••"
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm font-semibold bg-bgApp outline-none focus:ring-2 focus:ring-emeraldApp/30">
+            </div>
+            <button id="auth-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-emeraldApp text-white font-bold text-sm shadow-md active:scale-[0.98] transition">
+              Entrar
+            </button>
+            <div class="text-center pt-1">
+              <button type="button" onclick="App.setAuthMode('register')" class="text-xs font-bold text-emeraldApp hover:underline">
+                ¿No tienes cuenta? Crear una nueva
+              </button>
+            </div>
+          </form>`;
+      } else if (this.authMode === 'register') {
+        const opts = Utils.getInitialsOptions(this.pendingReg.nombres, this.pendingReg.apellidos);
+        cardHTML = `
+          <form onsubmit="App.handleRegister(event)" class="card-surface p-5 space-y-3">
+            <div>
+              <h2 class="text-xl font-extrabold text-ink">Crear cuenta</h2>
+              <p class="text-xs text-muted mt-0.5">Todas las cuentas nuevas son de usuario normal</p>
+            </div>
+            ${hasLegacy ? `<div class="p-2.5 rounded-xl bg-mintSoft text-emeraldDark text-[11px] font-semibold">Detectamos datos guardados localmente en este dispositivo. Al verificar tu correo los migraremos automáticamente a la nube sin duplicados.</div>` : ''}
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Nombre(s)</label>
+              <input id="reg-nombres" required type="text" value="${Utils.escapeHTML(this.pendingReg.nombres)}" oninput="App.updateInitialsPreview()" placeholder="Ej: Ian Manuel"
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold bg-bgApp">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Apellidos</label>
+              <input id="reg-apellidos" required type="text" value="${Utils.escapeHTML(this.pendingReg.apellidos)}" oninput="App.updateInitialsPreview()" placeholder="Ej: Morla Brito"
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold bg-bgApp">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Elige tus iniciales</label>
+              <div id="reg-initials-chips" class="flex flex-wrap gap-2">
+                ${opts.map((ini, i) => `
+                  <button type="button" onclick="App.selectRegInitials('${ini}')"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${(this.pendingReg.iniciales ? this.pendingReg.iniciales === ini : i === 0) ? 'bg-emeraldApp text-white border-emeraldApp' : 'bg-bgApp text-ink border-slate-200'}">${ini}</button>
+                `).join('')}
+              </div>
+              <input id="reg-iniciales" type="hidden" value="${Utils.escapeHTML(this.pendingReg.iniciales || opts[0])}">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Correo electrónico</label>
+              <input id="reg-email" required type="email" autocomplete="email" value="${Utils.escapeHTML(this.pendingReg.email)}" placeholder="tu@correo.com"
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold bg-bgApp">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Contraseña (mínimo 6 caracteres)</label>
+              <input id="reg-pass" required minlength="6" type="password" autocomplete="new-password" placeholder="••••••••"
+                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold bg-bgApp">
+            </div>
+            <button id="auth-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-emeraldApp text-white font-bold text-sm shadow-md active:scale-[0.98] transition">
+              Crear cuenta
+            </button>
+            <div class="text-center pt-1">
+              <button type="button" onclick="App.setAuthMode('login')" class="text-xs font-bold text-emeraldApp hover:underline">
+                ¿Ya tienes cuenta? Iniciar sesión
+              </button>
+            </div>
+          </form>`;
+      } else {
+        cardHTML = `
+          <div class="card-surface p-5 space-y-4 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-mintSoft text-emeraldApp mx-auto flex items-center justify-center">
+              ${Utils.icon('check', 'w-6 h-6')}
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-ink">Revisa tu correo</h2>
+              <p class="text-xs text-muted mt-1 leading-relaxed">
+                Enviamos un <strong>enlace de verificación</strong> a <strong>${Utils.escapeHTML(this.pendingReg.email)}</strong>.
+                Ábrelo desde este dispositivo para activar tu cuenta.
+              </p>
+            </div>
+            <div class="flex flex-col gap-2 pt-1">
+              <button type="button" onclick="App.resendOtp()" class="w-full py-3 rounded-2xl bg-emeraldApp text-white font-bold text-sm shadow-md">
+                Reenviar enlace
+              </button>
+              <button type="button" onclick="App.setAuthMode('login')" class="w-full py-2.5 text-xs font-bold text-emeraldApp hover:underline">
+                Ya verifiqué, iniciar sesión
+              </button>
+              <button type="button" onclick="App.setAuthMode('register')" class="text-xs font-semibold text-muted">
+                Cambiar correo
+              </button>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="min-h-[92dvh] flex flex-col justify-center px-5 py-8">
+          <div class="flex flex-col items-center text-center mb-6">
+            ${Utils.sunflowerSVG(62)}
+            <h1 class="mt-3 text-2xl font-extrabold text-ink tracking-tight">Girasol Finanzas</h1>
+            <p class="text-xs text-muted mt-1">Tus cuentas, metas y planificador en la nube</p>
+          </div>
+          ${cardHTML}
+        </div>`;
+    },
+
+    setAuthMode(mode) {
+      this.authMode = mode;
+      this.render();
+    },
+
+    updateInitialsPreview() {
+      const nombres = document.getElementById('reg-nombres')?.value || '';
+      const apellidos = document.getElementById('reg-apellidos')?.value || '';
+      this.pendingReg.nombres = nombres;
+      this.pendingReg.apellidos = apellidos;
+      const opts = Utils.getInitialsOptions(nombres, apellidos);
+      if (!opts.includes(this.pendingReg.iniciales)) this.pendingReg.iniciales = opts[0];
+      const box = document.getElementById('reg-initials-chips');
+      const hidden = document.getElementById('reg-iniciales');
+      if (hidden) hidden.value = this.pendingReg.iniciales;
+      if (box) {
+        box.innerHTML = opts.map(ini => `
+          <button type="button" onclick="App.selectRegInitials('${ini}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${this.pendingReg.iniciales === ini ? 'bg-emeraldApp text-white border-emeraldApp' : 'bg-bgApp text-ink border-slate-200'}">${ini}</button>
+        `).join('');
+      }
+    },
+
+    selectRegInitials(ini) {
+      this.pendingReg.iniciales = ini;
+      this.updateInitialsPreview();
+    },
+
+    async handleLogin(e) {
+      e.preventDefault();
+      if (!supabaseClient) return this.toast('Configura Supabase primero', 'error');
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-pass').value;
+      const btn = document.getElementById('auth-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Entrando...'; }
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Entrar'; }
+        return this.toast(error.message || 'Correo o contraseña incorrectos', 'error');
+      }
+      await this.onUserAuthenticated(data.user, { isNewRegistration: false });
+      this.toast(`¡Bienvenido, ${Utils.firstName(this.profile?.nombres)}!`);
+    },
+
+    async handleRegister(e) {
+      e.preventDefault();
+      if (!supabaseClient) return this.toast('Configura Supabase primero', 'error');
+      const nombres = document.getElementById('reg-nombres').value.trim();
+      const apellidos = document.getElementById('reg-apellidos').value.trim();
+      const iniciales = (document.getElementById('reg-iniciales').value || 'GF').toUpperCase();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-pass').value;
+
+      if (!nombres || !apellidos) return this.toast('Completa tu nombre y apellidos', 'error');
+      this.pendingReg = { nombres, apellidos, iniciales, email };
+
+      const btn = document.getElementById('auth-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Enviando enlace...'; }
+      localStorage.setItem('girasol_pending_migration', '1');
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: window.location.origin + window.location.pathname,
+          data: { nombres, apellidos, iniciales }
+        }
+      });
+
+      if (error) {
+        localStorage.removeItem('girasol_pending_migration');
+        if (btn) { btn.disabled = false; btn.textContent = 'Crear cuenta'; }
+        return this.toast(error.message || 'No se pudo registrar', 'error');
+      }
+
+      // Si Supabase tiene confirmación por email desactivada, entra directo
+      if (data.session && data.user) {
+        await this.onUserAuthenticated(data.user, { isNewRegistration: true });
+        return;
+      }
+
+      this.authMode = 'verify';
+      this.toast('Enlace de verificación enviado a tu correo');
+      this.render();
+    },
+
+    async handleVerifyOtp(e) {
+      e.preventDefault();
+      const token = document.getElementById('otp-code').value.trim();
+      if (!token) return this.toast('Ingresa el código de verificación', 'error');
+
+      const btn = document.getElementById('auth-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Verificando...'; }
+
+      const { data, error } = await supabaseClient.auth.verifyOtp({
+        email: this.pendingReg.email,
+        token,
+        type: 'signup'
+      });
+
+      if (error) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Verificar y crear cuenta'; }
+        return this.toast(error.message || 'Código inválido o expirado', 'error');
+      }
+
+      if (data.user) {
+        await this.onUserAuthenticated(data.user, { isNewRegistration: true });
+        this.toast('¡Cuenta verificada y lista!');
+      }
+    },
+
+    async resendOtp() {
+      const { error } = await supabaseClient.auth.resend({
+        type: 'signup',
+        email: this.pendingReg.email,
+        options: {
+          emailRedirectTo: window.location.origin + window.location.pathname
+        }
+      });
+      if (error) return this.toast(error.message || 'No se pudo reenviar el enlace', 'error');
+      this.toast('Nuevo enlace enviado a tu correo');
     },
 
     /* ---------------- VISTA 1: INICIO ---------------- */
@@ -866,6 +1506,13 @@
       const estadoBadge = plan.estadoColor === 'emerald'
         ? 'bg-mintSoft text-emeraldApp'
         : (plan.estadoColor === 'amber' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-700');
+
+      const nombreSaludo = Utils.escapeHTML(Utils.firstName(this.profile?.nombres));
+      const inicialesAvatar = Utils.escapeHTML((this.profile?.iniciales || 'GF').toUpperCase());
+
+      const syncBadge = this.syncStatus === 'offline'
+        ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">${Utils.icon('cloudOff', 'w-3 h-3')}Offline</span>`
+        : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/80 text-emeraldApp">${Utils.icon('cloud', 'w-3 h-3')}${this.syncStatus === 'syncing' ? 'Sincronizando' : 'En la nube'}</span>`;
 
       const accountCards = this.cuentasObj.map(c => {
         const bal = c.calcularBalanceCents(this.state.movimientos);
@@ -911,22 +1558,21 @@
       }).join('');
 
       return `
-        <!-- Header Limpio Girasol Esmeralda (Sin '?' ni campana) -->
         <header class="relative bg-mintHeader px-5 safe-top pb-5 overflow-hidden">
           ${Utils.headerBotanicalSVG()}
           <div class="relative z-10 flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="avatar-ring">
-                <div class="w-11 h-11 rounded-full bg-emeraldApp text-white font-extrabold text-sm flex items-center justify-center shadow-inner">MA</div>
-              </div>
+              <button onclick="App.switchTab('menu')" class="avatar-ring">
+                <div class="w-11 h-11 rounded-full bg-emeraldApp text-white font-extrabold text-sm flex items-center justify-center shadow-inner">${inicialesAvatar}</div>
+              </button>
               ${Utils.sunflowerSVG(36)}
             </div>
+            ${syncBadge}
           </div>
-          <h1 class="relative z-10 mt-3 text-[26px] font-extrabold text-ink tracking-tight">Hola, Aurora</h1>
+          <h1 class="relative z-10 mt-3 text-[26px] font-extrabold text-ink tracking-tight">Hola, ${nombreSaludo}</h1>
         </header>
 
         <div class="px-4 space-y-5 mt-4">
-          <!-- Maneja tus cuentas -->
           <section>
             <div class="flex items-center justify-between px-1 mb-3">
               <h2 class="text-[17px] font-bold text-ink">Maneja tus cuentas</h2>
@@ -946,7 +1592,6 @@
             </div>
           </section>
 
-          <!-- ¿Qué quieres hacer? -->
           <section>
             <div class="flex items-center justify-between px-1 mb-3">
               <h2 class="text-[17px] font-bold text-ink">¿Qué quieres hacer?</h2>
@@ -974,10 +1619,8 @@
             </div>
           </section>
 
-          <!-- Widget doble deslizable -->
           <section class="pb-2">
             <div id="home-widgets-scroll" class="flex overflow-x-auto no-scrollbar snap-x-mandatory gap-3 -mx-1 px-1">
-              <!-- Slide 1: Resumen de Ahorros -->
               <div onclick="App.switchTab('meta')" class="snap-start shrink-0 w-full hero-gradient rounded-[24px] p-5 text-white relative overflow-hidden cursor-pointer shadow-lg">
                 ${Utils.heroCornersSVG()}
                 <div class="relative z-10 flex items-center justify-between mb-1">
@@ -997,7 +1640,6 @@
                 </div>
               </div>
 
-              <!-- Slide 2: Resumen de Planificación -->
               <div onclick="App.switchTab('planificador')" class="snap-start shrink-0 w-full card-surface p-5 border border-emeraldApp/15 cursor-pointer relative overflow-hidden">
                 <div class="flex items-center justify-between mb-2">
                   <span class="text-xs font-bold uppercase tracking-wider text-emeraldApp">Resumen de Planificación</span>
@@ -1018,7 +1660,6 @@
                 </div>
               </div>
             </div>
-            <!-- 2 dots clicables -->
             <div class="flex items-center justify-center gap-2 mt-3">
               <button data-slide="0" onclick="App.scrollWidgetTo(0)" class="widget-dot w-5 h-1.5 rounded-full bg-emeraldApp transition-all"></button>
               <button data-slide="1" onclick="App.scrollWidgetTo(1)" class="widget-dot w-1.5 h-1.5 rounded-full bg-emeraldApp/25 transition-all"></button>
@@ -1179,7 +1820,6 @@
           <p class="text-xs text-muted mt-0.5">Calcula tu ritmo diario y semanal</p>
         </header>
         <div class="px-4 py-4 space-y-4">
-          <!-- Configurador -->
           <div class="card-surface p-4 space-y-3">
             <h2 class="font-bold text-sm text-ink">Configurar presupuesto</h2>
             <div>
@@ -1219,7 +1859,6 @@
             ${m.reservaCubreTodo ? `<div class="p-2.5 rounded-xl bg-red-50 border border-red-200 text-[11px] font-semibold text-red-700">Aviso: La reserva de ahorro cubre todo el monto asignado (gastable RD$ 0.00).</div>` : ''}
           </div>
 
-          <!-- Grid desglose -->
           <div class="grid grid-cols-2 gap-3">
             <div class="card-surface p-3.5"><div class="text-[11px] text-muted">Diario</div><div class="text-base font-extrabold text-emeraldApp tabular-nums">${Utils.formatCents(m.diarioCents)}</div></div>
             <div class="card-surface p-3.5"><div class="text-[11px] text-muted">Semanal</div><div class="text-base font-extrabold text-ink tabular-nums">${Utils.formatCents(m.semanalCents)}</div></div>
@@ -1227,7 +1866,6 @@
             <div class="card-surface p-3.5"><div class="text-[11px] text-muted">Anual</div><div class="text-base font-extrabold text-ink tabular-nums">${Utils.formatCents(m.anualCents)}</div></div>
           </div>
 
-          <!-- Visualizador de acoplamiento -->
           <div class="card-surface p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h2 class="font-bold text-sm text-ink">Acoplamiento del mes</h2>
@@ -1237,7 +1875,6 @@
               <div class="h-3 w-full bg-mintSoft rounded-full overflow-hidden">
                 <div class="h-full ${barCls} rounded-full transition-all" style="width:${Math.min(100, m.consumoPct)}%"></div>
               </div>
-              <!-- Marcador de ritmo esperado hoy -->
               <div class="absolute top-1.5 bottom-0 w-0.5 bg-ink" style="left:${m.ritmoEsperadoPct}%">
                 <span class="absolute -top-3.5 -translate-x-1/2 text-[9px] font-bold text-ink whitespace-nowrap">Hoy</span>
               </div>
@@ -1250,9 +1887,11 @@
             ${m.fijosMensualesCents > 0 ? `<div class="text-[11px] bg-mintSoft text-emeraldDark rounded-xl px-3 py-2 font-semibold">Gastos fijos mensuales activos: ${Utils.formatCents(m.fijosMensualesCents)}</div>` : ''}
           </div>
 
-          <!-- Gráfico por categoría -->
           <div class="card-surface p-4 space-y-3">
-            <h2 class="font-bold text-sm text-ink">Gastos por categoría (este mes)</h2>
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-sm text-ink">Gastos por categoría (este mes)</h2>
+              <button onclick="App.openMenuSub('categorias')" class="text-xs font-bold text-emeraldApp">Gestionar tipos</button>
+            </div>
             <div class="space-y-2.5">${catsHTML}</div>
           </div>
         </div>`;
@@ -1274,6 +1913,466 @@
       };
       this.saveState();
       this.render();
+    },
+
+    /* ---------------- VISTA 4: MENÚ ---------------- */
+    renderMenuView() {
+      const isAdmin = this.profile?.role === 'admin';
+      const fullName = Utils.escapeHTML(`${this.profile?.nombres || ''} ${this.profile?.apellidos || ''}`.trim() || 'Usuario');
+      const email = Utils.escapeHTML(this.profile?.email || '');
+      const iniciales = Utils.escapeHTML((this.profile?.iniciales || 'GF').toUpperCase());
+
+      const item = (icon, title, subtitle, onclick, extraCls = '') => `
+        <button onclick="${onclick}" class="w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl hover:bg-bgApp active:scale-[0.99] transition text-left ${extraCls}">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-mintSoft text-emeraldApp flex items-center justify-center shrink-0">${Utils.icon(icon, 'w-5 h-5')}</div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-ink truncate">${title}</div>
+              <div class="text-[11px] text-muted truncate">${subtitle}</div>
+            </div>
+          </div>
+          <span class="text-muted shrink-0">${Utils.icon('chevronRight', 'w-4 h-4')}</span>
+        </button>`;
+
+      return `
+        <header class="bg-mintHeader px-5 safe-top pb-5">
+          <h1 class="text-2xl font-extrabold text-ink">Menú</h1>
+          <div class="flex items-center gap-3 mt-4 card-surface p-3.5">
+            <div class="avatar-ring shrink-0">
+              <div class="w-12 h-12 rounded-full bg-emeraldApp text-white font-extrabold text-base flex items-center justify-center">${iniciales}</div>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="font-extrabold text-sm text-ink truncate">${fullName}</div>
+              <div class="text-xs text-muted truncate">${email}</div>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${isAdmin ? 'bg-amber-100 text-amber-800' : 'bg-mintSoft text-emeraldApp'}">
+                ${isAdmin ? 'Administrador' : 'Usuario'}
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <div class="px-4 py-4 space-y-3">
+          <div class="card-surface p-2 space-y-0.5">
+            ${item('user', 'Cuenta', 'Editar nombre, iniciales, correo y contraseña', "App.openMenuSub('cuenta')")}
+            ${item('tag', 'Tipos de gastos', 'Crea y administra tus categorías personalizadas', "App.openMenuSub('categorias')")}
+            ${item('palette', 'Temas', 'Elige entre los temas de girasol', "App.openMenuSub('temas')")}
+            ${item('chat', 'Soporte Técnico', 'Chat directo con el equipo administrador', "App.openMenuSub('soporte')")}
+            ${isAdmin ? item('shield', 'Reportes', 'Mensajes y tickets de usuarios (Admin)', "App.openMenuSub('reportes')") : ''}
+          </div>
+
+          <div class="card-surface p-2">
+            <button onclick="App.syncWithCloud()" class="w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-mintSoft text-emeraldApp flex items-center justify-center">${Utils.icon(this.isOnline ? 'cloud' : 'cloudOff', 'w-5 h-5')}</div>
+                <div>
+                  <div class="font-bold text-sm text-ink">Sincronización en la nube</div>
+                  <div class="text-[11px] text-muted">${this.isOnline ? 'Conectado — Toca para sincronizar ahora' : 'Modo offline — Los cambios se subirán al reconectar'}</div>
+                </div>
+              </div>
+            </button>
+            <button onclick="App.logout()" class="w-full flex items-center gap-3 p-3.5 rounded-2xl text-red-600 font-bold text-sm hover:bg-red-50 transition">
+              <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">${Utils.icon('logout', 'w-5 h-5')}</div>
+              <span>Cerrar Sesión</span>
+            </button>
+          </div>
+        </div>`;
+    },
+
+    /* ---------------- SUBVISTA MENÚ: CUENTA ---------------- */
+    renderCuentaSettingsView() {
+      const p = this.profile || {};
+      return `
+        <header class="bg-mintHeader px-4 safe-top-sm pb-3 flex items-center justify-between">
+          <button onclick="App.goBack()" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-ink">${Utils.icon('back', 'w-5 h-5')}</button>
+          <div class="font-extrabold text-[15px] text-ink">Cuenta</div>
+          <div class="w-10"></div>
+        </header>
+        <div class="px-4 py-4 space-y-4">
+          <form onsubmit="App.submitEditProfile(event)" class="card-surface p-4 space-y-3">
+            <h2 class="font-bold text-sm text-ink">Datos personales</h2>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Nombre(s)</label>
+              <input id="prof-nombres" required type="text" value="${Utils.escapeHTML(p.nombres || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Apellidos</label>
+              <input id="prof-apellidos" required type="text" value="${Utils.escapeHTML(p.apellidos || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="text-[11px] font-bold text-muted block mb-1">Iniciales</label>
+                <input id="prof-iniciales" required maxlength="3" type="text" value="${Utils.escapeHTML((p.iniciales || 'GF').toUpperCase())}" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-extrabold uppercase text-center bg-bgApp">
+              </div>
+              <div class="col-span-2">
+                <label class="text-[11px] font-bold text-muted block mb-1">Correo electrónico</label>
+                <input id="prof-email" required type="email" value="${Utils.escapeHTML(p.email || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-emeraldApp text-white font-bold text-sm">Guardar cambios</button>
+          </form>
+
+          <form onsubmit="App.submitChangePassword(event)" class="card-surface p-4 space-y-3">
+            <h2 class="font-bold text-sm text-ink">Cambiar contraseña</h2>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Contraseña actual</label>
+              <input id="pwd-current" required type="password" placeholder="••••••••" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Nueva contraseña</label>
+              <input id="pwd-new" required minlength="6" type="password" placeholder="Mínimo 6 caracteres" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Repetir nueva contraseña</label>
+              <input id="pwd-confirm" required minlength="6" type="password" placeholder="Repite la nueva contraseña" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-ink text-white font-bold text-sm">Actualizar contraseña</button>
+          </form>
+        </div>`;
+    },
+
+    async submitEditProfile(e) {
+      e.preventDefault();
+      if (!this.isOnline) return this.toast('Necesitas conexión para actualizar tu perfil', 'warn');
+      const nombres = document.getElementById('prof-nombres').value.trim();
+      const apellidos = document.getElementById('prof-apellidos').value.trim();
+      const iniciales = document.getElementById('prof-iniciales').value.trim().toUpperCase().slice(0, 3) || 'GF';
+      const email = document.getElementById('prof-email').value.trim();
+
+      const emailChanged = email && email !== this.profile.email;
+
+      const { error: profErr } = await supabaseClient
+        .from('profiles')
+        .update({ nombres, apellidos, iniciales, email: emailChanged ? this.profile.email : email, updated_at: new Date().toISOString() })
+        .eq('id', this.sessionUser.id);
+      if (profErr) return this.toast(profErr.message || 'No se pudo actualizar el perfil', 'error');
+
+      if (emailChanged) {
+        const { error: authErr } = await supabaseClient.auth.updateUser({ email, data: { nombres, apellidos, iniciales } });
+        if (authErr) return this.toast(authErr.message || 'Error al cambiar el correo', 'error');
+        this.toast('Perfil guardado. Revisa tu correo nuevo para confirmar el cambio.');
+      } else {
+        await supabaseClient.auth.updateUser({ data: { nombres, apellidos, iniciales } });
+        this.toast('Perfil actualizado correctamente');
+      }
+
+      this.profile = { ...this.profile, nombres, apellidos, iniciales, email };
+      localStorage.setItem(SESSION_PROFILE_KEY, JSON.stringify(this.profile));
+      this.render();
+    },
+
+    async submitChangePassword(e) {
+      e.preventDefault();
+      if (!this.isOnline) return this.toast('Necesitas conexión para cambiar tu contraseña', 'warn');
+      const currentPwd = document.getElementById('pwd-current').value;
+      const newPwd = document.getElementById('pwd-new').value;
+      const confirmPwd = document.getElementById('pwd-confirm').value;
+
+      if (newPwd !== confirmPwd) return this.toast('Las contraseñas nuevas no coinciden', 'error');
+      if (newPwd.length < 6) return this.toast('La nueva contraseña debe tener al menos 6 caracteres', 'error');
+
+      // Reautenticar con la contraseña actual para validarla
+      const { error: signErr } = await supabaseClient.auth.signInWithPassword({
+        email: this.profile.email,
+        password: currentPwd
+      });
+      if (signErr) return this.toast('La contraseña actual es incorrecta', 'error');
+
+      const { error: updErr } = await supabaseClient.auth.updateUser({ password: newPwd });
+      if (updErr) return this.toast(updErr.message || 'No se pudo actualizar la contraseña', 'error');
+
+      document.getElementById('pwd-current').value = '';
+      document.getElementById('pwd-new').value = '';
+      document.getElementById('pwd-confirm').value = '';
+      this.toast('Contraseña actualizada con éxito');
+    },
+
+    /* ---------------- SUBVISTA MENÚ: TEMAS ---------------- */
+    renderTemasView() {
+      const activeTema = this.profile?.tema || 'esmeralda';
+      return `
+        <header class="bg-mintHeader px-4 safe-top-sm pb-3 flex items-center justify-between">
+          <button onclick="App.goBack()" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-ink">${Utils.icon('back', 'w-5 h-5')}</button>
+          <div class="font-extrabold text-[15px] text-ink">Temas de Girasol</div>
+          <div class="w-10"></div>
+        </header>
+        <div class="px-4 py-4 space-y-3">
+          ${TEMAS.map(t => {
+            const isSel = t.id === activeTema;
+            return `
+              <button onclick="App.selectTheme('${t.id}')" class="w-full card-surface p-4 flex items-center justify-between gap-3 border-2 transition ${isSel ? 'border-emeraldApp' : 'border-transparent'}">
+                <div class="flex items-center gap-3 text-left">
+                  <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm" style="background:${t.color}">
+                    <span class="w-5 h-5 rounded-full" style="background:${t.accent}"></span>
+                  </div>
+                  <div>
+                    <div class="font-bold text-sm text-ink">${t.nombre}</div>
+                    <div class="text-xs text-muted">${t.desc}</div>
+                  </div>
+                </div>
+                ${isSel ? `<span class="w-7 h-7 rounded-full bg-emeraldApp text-white flex items-center justify-center">${Utils.icon('check', 'w-4 h-4')}</span>` : ''}
+              </button>`;
+          }).join('')}
+        </div>`;
+    },
+
+    async selectTheme(temaId) {
+      this.applyTheme(temaId);
+      if (this.profile) {
+        this.profile.tema = temaId;
+        localStorage.setItem(SESSION_PROFILE_KEY, JSON.stringify(this.profile));
+      }
+      if (this.isOnline && supabaseClient && this.sessionUser) {
+        supabaseClient.from('profiles').update({ tema: temaId }).eq('id', this.sessionUser.id).then(() => {});
+      }
+      this.toast('Tema actualizado');
+      this.render();
+    },
+
+    /* ---------------- SUBVISTA MENÚ: TIPOS DE GASTOS PERSONALIZADOS ---------------- */
+    renderCategoriasView() {
+      const cats = this.getCategoriasGasto();
+      return `
+        <header class="bg-mintHeader px-4 safe-top-sm pb-3 flex items-center justify-between">
+          <button onclick="App.goBack()" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-ink">${Utils.icon('back', 'w-5 h-5')}</button>
+          <div class="font-extrabold text-[15px] text-ink">Tipos de gastos</div>
+          <div class="w-10"></div>
+        </header>
+        <div class="px-4 py-4 space-y-4">
+          <form onsubmit="App.addCategoriaGasto(event)" class="card-surface p-4 flex gap-2">
+            <input id="new-cat-name" required type="text" maxlength="32" placeholder="Ej: Gimnasio, Suscripciones..."
+              class="flex-1 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emeraldApp text-white font-bold text-sm shrink-0">Agregar</button>
+          </form>
+          <div class="card-surface px-4 py-1">
+            ${cats.map(cat => `
+              <div class="flex items-center justify-between py-3 border-b border-slate-100 last:border-0">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-mintSoft text-emeraldApp flex items-center justify-center">${Utils.icon('tag', 'w-4 h-4')}</span>
+                  <span class="font-semibold text-sm text-ink">${Utils.escapeHTML(cat)}</span>
+                </div>
+                ${cat === 'Otros'
+                  ? '<span class="text-[10px] font-bold text-muted">Base</span>'
+                  : `<button onclick="App.deleteCategoriaGasto('${Utils.escapeHTML(cat)}')" class="p-2 text-red-500 hover:bg-red-50 rounded-lg">${Utils.icon('trash', 'w-4 h-4')}</button>`}
+              </div>`).join('')}
+          </div>
+        </div>`;
+    },
+
+    addCategoriaGasto(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-cat-name').value.trim();
+      if (!name) return;
+      const cats = this.getCategoriasGasto();
+      if (cats.some(c => c.toLowerCase() === name.toLowerCase())) {
+        return this.toast('Ese tipo de gasto ya existe', 'warn');
+      }
+      this.state.categoriasGasto = [...cats, name];
+      this.saveState();
+      this.toast(`Tipo "${name}" agregado`);
+      this.render();
+    },
+
+    deleteCategoriaGasto(name) {
+      if (name === 'Otros') return;
+      this.state.categoriasGasto = this.getCategoriasGasto().filter(c => c !== name);
+      this.saveState();
+      this.toast(`Tipo "${name}" eliminado`);
+      this.render();
+    },
+
+    /* ---------------- SUBVISTA MENÚ: SOPORTE TÉCNICO (CHAT USUARIO) ---------------- */
+    renderSoporteView() {
+      const msgs = this.supportMessages.filter(m => m.user_id === this.sessionUser?.id);
+      return `
+        <header class="bg-mintHeader px-4 safe-top-sm pb-3 flex items-center justify-between">
+          <button onclick="App.goBack()" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-ink">${Utils.icon('back', 'w-5 h-5')}</button>
+          <div class="font-extrabold text-[15px] text-ink">Soporte Técnico</div>
+          <div class="w-10"></div>
+        </header>
+        <div class="flex flex-col h-[calc(100dvh-90px)] px-4 pt-3 pb-4">
+          ${!this.isOnline ? `<div class="mb-2 p-2.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-semibold text-center">Sin conexión. El chat requiere internet.</div>` : ''}
+          <div id="chat-scroll-box" class="flex-1 overflow-y-auto space-y-2.5 pr-1 pb-3">
+            ${msgs.length ? msgs.map(m => {
+              const isMe = m.sender_id === this.sessionUser?.id;
+              return `
+                <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm shadow-sm ${isMe ? 'bg-emeraldApp text-white rounded-br-sm' : 'card-surface text-ink rounded-bl-sm'}">
+                    ${!isMe ? '<div class="text-[10px] font-bold text-emeraldApp mb-0.5">Administrador</div>' : ''}
+                    <div class="leading-snug break-words">${Utils.escapeHTML(m.body)}</div>
+                    <div class="text-[10px] mt-1 opacity-75 text-right">${Utils.formatDateTimeES(m.created_at)}</div>
+                  </div>
+                </div>`;
+            }).join('') : `
+              <div class="card-surface p-5 text-center text-xs text-muted mt-6">
+                Envíanos un mensaje si tienes algún problema o duda. Un administrador te responderá por aquí.
+              </div>`}
+          </div>
+          <form onsubmit="App.sendSupportMessage(event, '${this.sessionUser?.id}', 'normal')" class="flex gap-2 pt-2">
+            <input id="chat-input" required type="text" maxlength="1500" placeholder="Escribe tu mensaje..."
+              class="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium outline-none focus:ring-2 focus:ring-emeraldApp/30">
+            <button type="submit" class="w-12 h-12 rounded-2xl bg-emeraldApp text-white flex items-center justify-center shadow-md shrink-0">
+              ${Utils.icon('send', 'w-5 h-5')}
+            </button>
+          </form>
+        </div>`;
+    },
+
+    /* ---------------- SUBVISTA ADMIN: REPORTES ---------------- */
+    renderReportesAdminView() {
+      if (this.profile?.role !== 'admin') {
+        return `<div class="p-6 text-center text-sm text-muted">No tienes permisos para ver esta sección.</div>`;
+      }
+
+      if (this.activeReportUserId) {
+        const thread = this.supportThreads.find(t => t.user_id === this.activeReportUserId);
+        const msgs = this.supportMessages.filter(m => m.user_id === this.activeReportUserId);
+        const allResolved = msgs.length && msgs[msgs.length - 1].status === 'resuelto';
+        return `
+          <header class="bg-mintHeader px-4 safe-top-sm pb-3 flex items-center justify-between gap-2">
+            <button onclick="App.goBack()" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-ink shrink-0">${Utils.icon('back', 'w-5 h-5')}</button>
+            <div class="font-extrabold text-sm text-ink truncate flex-1 text-center">${Utils.escapeHTML(thread?.name || 'Usuario')}</div>
+            <button onclick="App.toggleReportStatus('${this.activeReportUserId}', ${allResolved ? "'abierto'" : "'resuelto'"})"
+              class="px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 ${allResolved ? 'bg-amber-100 text-amber-800' : 'bg-emeraldApp text-white'}">
+              ${allResolved ? 'Reabrir' : 'Resolver'}
+            </button>
+          </header>
+          <div class="flex flex-col h-[calc(100dvh-90px)] px-4 pt-3 pb-4">
+            <div id="chat-scroll-box" class="flex-1 overflow-y-auto space-y-2.5 pr-1 pb-3">
+              ${msgs.map(m => {
+                const isAdminMsg = m.sender_role === 'admin';
+                return `
+                  <div class="flex ${isAdminMsg ? 'justify-end' : 'justify-start'}">
+                    <div class="max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm shadow-sm ${isAdminMsg ? 'bg-ink text-white rounded-br-sm' : 'card-surface text-ink rounded-bl-sm'}">
+                      <div class="leading-snug break-words">${Utils.escapeHTML(m.body)}</div>
+                      <div class="text-[10px] mt-1 opacity-75 text-right">${Utils.formatDateTimeES(m.created_at)}</div>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+            <form onsubmit="App.sendSupportMessage(event, '${this.activeReportUserId}', 'admin')" class="flex gap-2 pt-2">
+              <input id="chat-input" required type="text" maxlength="1500" placeholder="Responder al usuario..."
+                class="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium outline-none">
+              <button type="submit" class="w-12 h-12 rounded-2xl bg-emeraldApp text-white flex items-center justify-center shadow-md shrink-0">
+                ${Utils.icon('send', 'w-5 h-5')}
+              </button>
+            </form>
+          </div>`;
+      }
+
+      return `
+        <header class="bg-mintHeader px-4 safe-top-sm pb-3 flex items-center justify-between">
+          <button onclick="App.goBack()" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-ink">${Utils.icon('back', 'w-5 h-5')}</button>
+          <div class="font-extrabold text-[15px] text-ink">Reportes de Usuarios</div>
+          <div class="w-10"></div>
+        </header>
+        <div class="px-4 py-4 space-y-3">
+          ${this.supportThreads.length ? this.supportThreads.map(t => `
+            <button onclick="App.openReportThread('${t.user_id}')" class="w-full card-surface p-4 flex items-center justify-between gap-3 text-left">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-emeraldApp text-white font-bold text-xs flex items-center justify-center shrink-0">${Utils.escapeHTML(t.iniciales)}</div>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-ink truncate">${Utils.escapeHTML(t.name)}</div>
+                  <div class="text-xs text-muted truncate">${Utils.escapeHTML(t.lastBody)}</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${t.status === 'resuelto' ? 'bg-mintSoft text-emeraldApp' : 'bg-amber-100 text-amber-800'}">
+                ${t.status === 'resuelto' ? 'Resuelto' : 'Abierto'}
+              </span>
+            </button>`).join('') : '<div class="card-surface p-6 text-center text-xs text-muted">No hay reportes de usuarios todavía.</div>'}
+        </div>`;
+    },
+
+    scrollChatBottom() {
+      const b = document.getElementById('chat-scroll-box');
+      if (b) b.scrollTop = b.scrollHeight;
+    },
+
+    ensureSupportRealtime() {
+      if (!supabaseClient || this.supportChannel) return;
+      this.supportChannel = supabaseClient
+        .channel('girasol-support-rt')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'support_messages' }, () => {
+          if (this.subview?.type === 'soporte') this.loadSupportMessages(this.sessionUser?.id);
+          if (this.subview?.type === 'reportes') this.loadAdminReportThreads();
+        })
+        .subscribe();
+    },
+
+    async loadSupportMessages(userId) {
+      if (!this.isOnline || !supabaseClient || !userId) return;
+      this.ensureSupportRealtime();
+      const { data, error } = await supabaseClient
+        .from('support_messages')
+        .select('*')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: true });
+      if (!error && Array.isArray(data)) {
+        this.supportMessages = data;
+        this.render();
+      }
+    },
+
+    async loadAdminReportThreads() {
+      if (!this.isOnline || !supabaseClient || this.profile?.role !== 'admin') return;
+      this.ensureSupportRealtime();
+      const [{ data: msgs }, { data: profs }] = await Promise.all([
+        supabaseClient.from('support_messages').select('*').order('created_at', { ascending: true }),
+        supabaseClient.from('profiles').select('id, nombres, apellidos, iniciales, email')
+      ]);
+      this.supportMessages = msgs || [];
+      const profMap = {};
+      (profs || []).forEach(p => { profMap[p.id] = p; });
+      const threadsMap = {};
+      for (const m of this.supportMessages) {
+        const p = profMap[m.user_id];
+        threadsMap[m.user_id] = {
+          user_id: m.user_id,
+          name: p ? `${p.nombres} ${p.apellidos}`.trim() || p.email : 'Usuario',
+          iniciales: p ? (p.iniciales || 'US') : 'US',
+          lastBody: m.body,
+          status: m.status,
+          updatedAt: m.created_at
+        };
+      }
+      this.supportThreads = Object.values(threadsMap).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+      this.render();
+    },
+
+    openReportThread(userId) {
+      this.activeReportUserId = userId;
+      this.render();
+    },
+
+    async sendSupportMessage(e, targetUserId, senderRole) {
+      e.preventDefault();
+      if (!this.isOnline || !supabaseClient) return this.toast('Necesitas conexión para enviar mensajes', 'warn');
+      const input = document.getElementById('chat-input');
+      const body = input.value.trim();
+      if (!body) return;
+      input.value = '';
+
+      const { error } = await supabaseClient.from('support_messages').insert({
+        user_id: targetUserId,
+        sender_id: this.sessionUser.id,
+        sender_role: senderRole,
+        body,
+        status: 'abierto'
+      });
+      if (error) return this.toast(error.message || 'No se pudo enviar el mensaje', 'error');
+
+      if (senderRole === 'admin') await this.loadAdminReportThreads();
+      else await this.loadSupportMessages(targetUserId);
+    },
+
+    async toggleReportStatus(userId, newStatus) {
+      if (!this.isOnline || !supabaseClient) return;
+      const { error } = await supabaseClient
+        .from('support_messages')
+        .update({ status: newStatus })
+        .eq('user_id', userId);
+      if (error) return this.toast('No se pudo actualizar el estado', 'error');
+      this.toast(newStatus === 'resuelto' ? 'Reporte marcado como resuelto' : 'Reporte reabierto');
+      await this.loadAdminReportThreads();
     },
 
     /* ---------------- SUBVISTA: DETALLE DE CUENTA ---------------- */
@@ -1306,7 +2405,6 @@
         infoStrip = `<span class="text-sm font-semibold text-ink">Flujo del mes</span><span class="px-3 py-1 rounded-full bg-mintSoft text-emeraldApp text-xs font-bold tabular-nums">${Utils.formatCents(neto, { showSign: true, hideBalances: hide })}</span>`;
       }
 
-      // Tarjeta de metas si es CuentaAhorro
       let metasCard = '';
       if (c.tipo === 'ahorro') {
         metasCard = `
@@ -1369,7 +2467,6 @@
         </header>
 
         <div class="px-4 py-3 space-y-4">
-          <!-- Hero Card -->
           <div class="hero-gradient rounded-[24px] p-5 text-white text-center relative overflow-hidden shadow-lg">
             ${Utils.heroCornersSVG()}
             <div class="relative z-10 text-xs font-medium text-emerald-100">Balance disponible</div>
@@ -1377,10 +2474,8 @@
             <div class="relative z-10 inline-flex items-center px-4 py-1.5 rounded-full bg-white/15 text-xs font-semibold mt-1">${pillText}</div>
           </div>
 
-          <!-- Franja blanca informativa -->
           <div class="card-surface px-4 py-3 flex items-center justify-between">${infoStrip}</div>
 
-          <!-- 4 Botones cuadrados menta -->
           <div class="grid grid-cols-4 gap-2">
             <button onclick="App.openMovimientoModal('${c.id}', 'ingreso')" class="flex flex-col items-center gap-1.5">
               <div class="w-14 h-14 rounded-2xl bg-mintSoft text-emeraldApp flex items-center justify-center shadow-sm">${Utils.icon('plus', 'w-5 h-5')}</div>
@@ -1402,7 +2497,6 @@
 
           ${metasCard}
 
-          <!-- Actividad reciente -->
           <div class="card-surface px-4 pt-4 pb-2">
             <div class="flex items-center justify-between mb-1">
               <h3 class="font-bold text-[15px] text-ink">Actividad reciente</h3>
@@ -1411,7 +2505,6 @@
             <div>${recentHTML || '<div class="text-center text-xs text-muted py-6">No hay movimientos registrados.</div>'}</div>
           </div>
 
-          <!-- Acciones de pie -->
           <div class="grid grid-cols-3 gap-2 pb-6">
             <button onclick="App.openTransferModal('${c.id}')" class="card-surface py-3 px-2 text-xs font-bold text-emeraldApp flex flex-col items-center gap-1">
               ${Utils.icon('repeat', 'w-4 h-4')}<span>Transferir</span>
@@ -1570,7 +2663,7 @@
         </div>`;
     },
 
-    /* ---------------- MODALES: REGISTRO RÁPIDO, MOVIMIENTOS, CUENTAS, METAS ---------------- */
+    /* ---------------- MODALES ---------------- */
     openQuickActionModal() {
       const cta = this.getCuenta(this.state.ultimaCuentaId) || this.cuentasObj[0];
       if (!cta) return this.openCuentaFormModal();
@@ -1593,7 +2686,7 @@
       const existing = editId ? this.state.movimientos.find(m => m.id === editId) : null;
       const actualTipo = existing ? existing.tipo : tipo;
       const actualCuentaId = existing ? existing.cuentaId : cuentaId;
-      const cats = actualTipo === 'ingreso' ? CATEGORIAS_INGRESO : CATEGORIAS_GASTO;
+      const cats = actualTipo === 'ingreso' ? CATEGORIAS_INGRESO : this.getCategoriasGasto();
       const valMonto = existing ? (existing.montoCents / 100).toFixed(2) : (preCents > 0 ? (preCents / 100).toFixed(2) : '');
 
       this.openModal(`
@@ -1627,7 +2720,7 @@
             <div>
               <label class="text-[11px] font-bold text-muted block mb-1">Categoría</label>
               <select id="mov-cat" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold bg-bgApp">
-                ${cats.map(cat => `<option value="${cat}" ${existing?.categoria === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+                ${cats.map(cat => `<option value="${Utils.escapeHTML(cat)}" ${existing?.categoria === cat ? 'selected' : ''}>${Utils.escapeHTML(cat)}</option>`).join('')}
               </select>
             </div>
             <label class="flex items-center gap-2 text-xs font-bold text-ink mt-4 cursor-pointer">
@@ -1635,6 +2728,7 @@
               Es ${actualTipo === 'ingreso' ? 'ingreso' : 'gasto'} fijo
             </label>
           </div>
+          ${actualTipo === 'gasto' ? `<div class="text-right"><button type="button" onclick="App.closeModal(); App.openMenuSub('categorias')" class="text-[11px] font-bold text-emeraldApp">+ Crear nuevo tipo de gasto</button></div>` : ''}
           <div class="flex gap-2 pt-2">
             ${existing ? `<button type="button" onclick="App.deleteMovimiento('${existing.id}')" class="px-4 py-3 rounded-xl bg-red-50 text-red-600 font-bold text-sm">${Utils.icon('trash', 'w-4 h-4')}</button>` : ''}
             <button type="submit" class="flex-1 py-3 rounded-xl bg-emeraldApp text-white font-bold text-sm shadow-md">Guardar</button>
@@ -1657,8 +2751,7 @@
 
       const cta = this.getCuenta(cuentaId);
       if (tipo === 'gasto' && cta && !editId) {
-        const balActual = cta.calcularBalanceCents(this.state.movimientos);
-        if (balActual - montoCents < 0) {
+        if (cta.calcularBalanceCents(this.state.movimientos) - montoCents < 0) {
           this.toast('Aviso: Esta cuenta quedará en saldo negativo', 'warn');
         }
       }
@@ -1808,9 +2901,7 @@
         if (c) { c.nombre = nombre; c.alias = alias; }
       } else {
         const tipo = document.getElementById('cta-tipo').value;
-        if (tipo === 'principal' && this.getPrincipal()) {
-          return this.toast('Solo puede existir una cuenta Principal', 'error');
-        }
+        if (tipo === 'principal' && this.getPrincipal()) return this.toast('Solo puede existir una cuenta Principal', 'error');
         const nuevo = hydrateCuenta({ id: Utils.uid('cta'), nombre, tipo, alias, metas: [] });
         this.cuentasObj.push(nuevo);
         this.state.ultimaCuentaId = nuevo.id;
@@ -1935,8 +3026,6 @@
               ${Utils.icon('upload', 'w-4 h-4')}Importar JSON
               <input type="file" accept=".json,application/json" class="hidden" onchange="App.importJSON(event)">
             </label>
-            <button onclick="App.resetState('empty')" class="py-2 rounded-xl bg-slate-100 text-ink font-bold text-xs">Empezar en cero</button>
-            <button onclick="App.resetState('demo')" class="py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">Cargar demo</button>
           </div>
         </div>`);
     },
@@ -1956,29 +3045,18 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed.cuentas) || !Array.isArray(parsed.movimientos)) throw new Error('Formato inválido');
+          const parsed = ensureStateDefaults(JSON.parse(reader.result));
           this.state = parsed;
           this.hydrateAll();
           this.saveState();
           this.closeModal();
-          this.toast('Respaldo importado correctamente');
+          this.toast('Respaldo importado y sincronizando');
           this.render();
         } catch (err) {
           this.toast('El archivo JSON no es válido', 'error');
         }
       };
       reader.readAsText(file);
-    },
-
-    resetState(mode) {
-      this.state = mode === 'demo' ? createDemoState() : createEmptyState();
-      this.hydrateAll();
-      this.saveState();
-      this.subview = null;
-      this.closeModal();
-      this.toast(mode === 'demo' ? 'Datos demo cargados' : 'App reiniciada en cero');
-      this.render();
     }
   };
 
