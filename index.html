@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#EEF5F1">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Girasol">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Girasol Finanzas - Control de finanzas personales, metas de ahorro y planificador mensual.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon.png">
+  <link rel="apple-touch-startup-image" href="./splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <title>Girasol Finanzas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          colors: {
+            emeraldApp: '#008A5E',
+            emeraldDark: '#006B49',
+            emeraldDeep: '#044B34',
+            mintSoft: '#E6F5EF',
+            mintHeader: '#EEF5F1',
+            bgApp: '#F4F7F5',
+            sunflower: '#F4B400',
+            sunflowerAmber: '#D98E04',
+            ink: '#0D2B22',
+            muted: '#5A7168'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-app: #F4F7F5;
+      --bg-header: #EEF5F1;
+      --emerald: #008A5E;
+      --emerald-dark: #006B49;
+      --emerald-deep: #044B34;
+      --mint-soft: #E6F5EF;
+      --sunflower: #F4B400;
+      --ink: #0D2B22;
+      --shadow-card: 0 8px 24px rgba(0, 75, 52, 0.06);
+      --shadow-nav: 0 -6px 24px rgba(0, 75, 52, 0.08);
+    }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #DCE5E0;
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+    }
+    .safe-top { padding-top: max(1.5rem, env(safe-area-inset-top)); }
+    .safe-top-sm { padding-top: max(1.25rem, env(safe-area-inset-top)); }
+    @media (max-width: 460px) {
+      html, body { background: var(--bg-app); }
+      input, select, textarea { font-size: 16px !important; }
+    }
+    @media (display-mode: standalone) {
+      html, body { background: var(--bg-header); }
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(4, 75, 52, 0.14);
+      overflow-x: hidden;
+    }
+    @media (min-width: 461px) {
+      body { padding: 16px 0; }
+      .app-shell {
+        min-height: calc(100dvh - 32px);
+        max-height: calc(100dvh - 32px);
+        border-radius: 28px;
+        overflow: hidden;
+      }
+      .app-scroll {
+        overflow-y: auto;
+        height: 100%;
+      }
+      .bottom-nav-wrap {
+        position: absolute !important;
+        left: 0; right: 0; bottom: 0;
+      }
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .hero-gradient {
+      background: linear-gradient(135deg, #008F61 0%, #006B49 55%, #044B34 100%);
+    }
+    .card-surface {
+      background: #FFFFFF;
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .snap-x-mandatory { scroll-snap-type: x mandatory; }
+    .snap-start { scroll-snap-align: start; }
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 460px;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .bottom-nav-bar {
+      pointer-events: auto;
+      background: #FFFFFF;
+      border-radius: 26px 26px 0 0;
+      box-shadow: var(--shadow-nav);
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    .fab-btn {
+      pointer-events: auto;
+      width: 60px; height: 60px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #009B6A, #007550);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(0, 138, 94, 0.35), 0 0 0 5px #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.15s ease;
+    }
+    .fab-btn:active { transform: scale(0.94); }
+    .avatar-ring {
+      background: conic-gradient(#F4B400, #008A5E, #D98E04, #0E8F63, #F4B400);
+      padding: 2.5px;
+      border-radius: 9999px;
+    }
+    .modal-backdrop {
+      background: rgba(13, 43, 34, 0.45);
+      backdrop-filter: blur(4px);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.2s ease-out; }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Dynamic Viewport Content -->
+    <div id="view-container" class="app-scroll flex-1 pb-[calc(7.5rem+env(safe-area-inset-bottom))] overflow-y-auto no-scrollbar"></div>
+
+    <!-- Fixed Bottom Navigation -->
+    <div id="bottom-nav" class="bottom-nav-wrap">
+      <div class="relative flex flex-col items-center">
+        <button id="fab-quick-add" onclick="App.openQuickActionModal()" aria-label="Registro rápido"
+          class="fab-btn -mb-8 z-10 text-2xl font-bold">$</button>
+        <nav class="bottom-nav-bar w-full pt-3 px-2 grid grid-cols-5 items-center text-[11px] font-semibold">
+          <button data-tab="inicio" onclick="App.switchTab('inicio')" class="nav-item flex flex-col items-center gap-1 py-1">
+            <span class="nav-icon" data-icon="home"></span><span>Inicio</span>
+          </button>
+          <button data-tab="meta" onclick="App.switchTab('meta')" class="nav-item flex flex-col items-center gap-1 py-1">
+            <span class="nav-icon" data-icon="target"></span><span>Meta</span>
+          </button>
+          <div class="w-full"></div>
+          <button data-tab="planificador" onclick="App.switchTab('planificador')" class="nav-item flex flex-col items-center gap-1 py-1">
+            <span class="nav-icon" data-icon="chart"></span><span>Planificador</span>
+          </button>
+          <button data-tab="menu" onclick="App.switchTab('menu')" class="nav-item flex flex-col items-center gap-1 py-1">
+            <span class="nav-icon" data-icon="menu"></span><span>Menú</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Modal Root -->
+    <div id="modal-root" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-0 sm:p-4"></div>
+
+    <!-- Toast Root -->
+    <div id="toast-root" class="fixed top-[max(16px,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-[60] pointer-events-none w-[90%] max-w-[420px] flex flex-col gap-2"></div>
+  </div>
+
+  <script>
+  'use strict';
+
+  /* =========================================================================
+   * UTILIDADES: Seguridad XSS, Moneda (centavos enteros), Fechas locales
+   * ========================================================================= */
+  const Utils = {
+    escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    },
+    uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    },
+    // Parsing flexible de montos ("1,500.50", "1500", "RD$ 3,000.22") -> centavos enteros
+    parseAmountToCents(raw) {
+      if (raw === null || raw === undefined) return NaN;
+      let s = String(raw).trim().replace(/RD\$/gi, '').replace(/\s+/g, '');
+      if (!s) return NaN;
+      // Manejar comas y puntos
+      if (s.includes(',') && s.includes('.')) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (s.includes(',')) {
+        const parts = s.split(',');
+        if (parts.length === 2 && parts[1].length <= 2) {
+          s = s.replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      }
+      if (!/^-?\d+(\.\d{1,2})?$/.test(s)) return NaN;
+      const num = Number(s);
+      if (!Number.isFinite(num)) return NaN;
+      return Math.round(num * 100);
+    },
+    formatCents(cents, options = {}) {
+      const { showSign = false, hideBalances = false, prefix = 'RD$ ' } = options;
+      if (hideBalances) return `${prefix}••••••`;
+      const c = Math.round(Number(cents) || 0);
+      const isNeg = c < 0;
+      const abs = Math.abs(c) / 100;
+      const formatted = abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const sign = isNeg ? '-' : (showSign && c > 0 ? '+' : '');
+      return `${sign}${prefix}${formatted}`;
+    },
+    // Fecha local YYYY-MM-DD sin desfase UTC
+    todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    },
+    formatDateES(isoStr) {
+      if (!isoStr) return '';
+      const parts = String(isoStr).split('-');
+      if (parts.length !== 3) return isoStr;
+      const months = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'];
+      const y = Number(parts[0]);
+      const m = Number(parts[1]) - 1;
+      const d = Number(parts[2]);
+      return `${d} de ${months[m] || ''} ${y}`;
+    },
+    daysInCurrentMonth() {
+      const d = new Date();
+      return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    },
+    currentMonthRange() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = d.getMonth() + 1;
+      const last = new Date(y, m, 0).getDate();
+      return {
+        start: `${y}-${String(m).padStart(2, '0')}-01`,
+        end: `${y}-${String(m).padStart(2, '0')}-${String(last).padStart(2, '0')}`
+      };
+    },
+    startOfWeekISO() {
+      const d = new Date();
+      const day = d.getDay();
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+      const w = new Date(d.setDate(diff));
+      return `${w.getFullYear()}-${String(w.getMonth() + 1).padStart(2, '0')}-${String(w.getDate()).padStart(2, '0')}`;
+    },
+    sunflowerSVG(size = 38) {
+      return `
+      <svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Girasol Finanzas">
+        <!-- 4 hojas verdes esmeralda -->
+        <path d="M22 22 C8 14, 6 28, 18 34 C24 30, 26 26, 22 22Z" fill="#0E8F63"/>
+        <path d="M78 22 C92 14, 94 28, 82 34 C76 30, 74 26, 78 22Z" fill="#0E8F63"/>
+        <path d="M22 78 C8 86, 6 72, 18 66 C24 70, 26 74, 22 78Z" fill="#008A5E"/>
+        <path d="M78 78 C92 86, 94 72, 82 66 C76 70, 74 74, 78 78Z" fill="#008A5E"/>
+        <!-- Puntas ámbar alternadas -->
+        ${Array.from({length: 8}).map((_, i) => {
+          const ang = i * 45 + 22.5;
+          return `<path d="M50 8 L58 28 L50 32 L42 28 Z" fill="#D98E04" transform="rotate(${ang} 50 50)"/>`;
+        }).join('')}
+        <!-- Pétalos amarillos dorados principales -->
+        ${Array.from({length: 8}).map((_, i) => {
+          const ang = i * 45;
+          return `<path d="M50 4 C59 18, 60 32, 50 37 C40 32, 41 18, 50 4Z" fill="#F4B400" transform="rotate(${ang} 50 50)"/>`;
+        }).join('')}
+        <!-- Centro marrón con espiral geométrica -->
+        <circle cx="50" cy="50" r="20" fill="#5D3A1A"/>
+        <circle cx="50" cy="50" r="15.5" fill="#4A2D12"/>
+        <circle cx="50" cy="50" r="11" fill="none" stroke="#8B5A2B" stroke-width="1.8" stroke-dasharray="2.5 2.5"/>
+        <circle cx="50" cy="50" r="6" fill="none" stroke="#B67E3F" stroke-width="1.6" stroke-dasharray="2 2"/>
+        <circle cx="50" cy="50" r="2.2" fill="#D98E04"/>
+      </svg>`;
+    },
+    headerBotanicalSVG() {
+      return `
+      <svg class="absolute top-0 right-0 w-44 h-36 pointer-events-none select-none opacity-90" viewBox="0 0 180 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M112 20 C128 -2, 165 -2, 178 14 C162 34, 134 38, 112 20Z" fill="#0E8F63" opacity="0.22"/>
+        <path d="M132 58 C154 44, 178 52, 184 74 C164 82, 144 76, 132 58Z" fill="#0E8F63" opacity="0.28"/>
+        <path d="M88 6 C96 -12, 120 -10, 128 8 C116 22, 98 22, 88 6Z" fill="#008A5E" opacity="0.18"/>
+        <g transform="translate(148, 28) scale(0.95)">
+          ${Array.from({length: 12}).map((_, i) => `<ellipse cx="0" cy="-22" rx="6" ry="15" fill="#F4B400" opacity="0.48" transform="rotate(${i * 30})"/>`).join('')}
+          <circle cx="0" cy="0" r="12" fill="#8B5A2B" opacity="0.35"/>
+        </g>
+        <g transform="translate(106, -4) scale(0.55)">
+          ${Array.from({length: 10}).map((_, i) => `<ellipse cx="0" cy="-20" rx="5.5" ry="12" fill="#F4B400" opacity="0.32" transform="rotate(${i * 36})"/>`).join('')}
+        </g>
+      </svg>`;
+    },
+    heroCornersSVG() {
+      return `
+      <svg class="absolute -bottom-8 -right-8 w-36 h-36 pointer-events-none opacity-15" viewBox="0 0 100 100" fill="none">
+        ${Array.from({length: 12}).map((_, i) => `<ellipse cx="50" cy="18" rx="6" ry="16" stroke="#F4B400" stroke-width="2" transform="rotate(${i * 30} 50 50)"/>`).join('')}
+        <circle cx="50" cy="50" r="12" stroke="#F4B400" stroke-width="2"/>
+      </svg>
+      <svg class="absolute -top-10 -left-10 w-32 h-32 pointer-events-none opacity-12" viewBox="0 0 100 100" fill="none">
+        ${Array.from({length: 10}).map((_, i) => `<ellipse cx="50" cy="20" rx="6" ry="15" stroke="#F4B400" stroke-width="1.8" transform="rotate(${i * 36} 50 50)"/>`).join('')}
+      </svg>`;
+    },
+    icon(name, cls = 'w-5 h-5') {
+      const map = {
+        home: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"/></svg>`,
+        target: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+        chart: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg>`,
+        menu: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>`,
+        eye: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
+        eyeOff: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0112 19c-6.5 0-10-7-10-7a18.5 18.5 0 015.06-5.94M9.9 4.24A10.94 10.94 0 0112 4c6.5 0 10 7 10 7a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
+        plus: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+        minus: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+        back: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
+        history: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
+        repeat: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>`,
+        star: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+        starFill: `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+        arrowDownLeft: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="7" x2="7" y2="17"/><polyline points="17 17 7 17 7 7"/></svg>`,
+        arrowUpRight: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`,
+        wallet: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5z"/><path d="M16 12h5"/></svg>`,
+        search: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>`,
+        trash: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>`,
+        edit: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+        piggy: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2z"/><circle cx="13" cy="11" r="0.8" fill="currentColor"/></svg>`,
+        layers: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        download: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+        upload: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`
+      };
+      return map[name] || '';
+    }
+  };
+
+  /* =========================================================================
+   * ARQUITECTURA OOP: Cuenta, CuentaPrincipal, CuentaCorriente, CuentaAhorro
+   * ========================================================================= */
+  class Cuenta {
+    constructor({ id, nombre, tipo, alias, ultimoAcceso }) {
+      this.id = id || Utils.uid('cta');
+      this.nombre = String(nombre || 'Cuenta').trim();
+      this.tipo = tipo; // 'principal' | 'corriente' | 'ahorro'
+      this.alias = String(alias || String(Math.floor(1000 + Math.random() * 9000))).slice(0, 4);
+      this.ultimoAcceso = ultimoAcceso || Date.now();
+    }
+
+    obtenerMovimientos(todosLosMovimientos) {
+      return todosLosMovimientos
+        .filter(m => m.cuentaId === this.id)
+        .sort((a, b) => (b.fecha.localeCompare(a.fecha)) || ((b.createdAt || 0) - (a.createdAt || 0)));
+    }
+
+    calcularBalanceCents(todosLosMovimientos) {
+      const movs = this.obtenerMovimientos(todosLosMovimientos);
+      return movs.reduce((acc, m) => acc + (m.tipo === 'ingreso' ? m.montoCents : -m.montoCents), 0);
+    }
+
+    calcularIngresosCents(todosLosMovimientos, { excluirTransferencias = false, desde = null, hasta = null } = {}) {
+      return this.obtenerMovimientos(todosLosMovimientos).reduce((acc, m) => {
+        if (m.tipo !== 'ingreso') return acc;
+        if (excluirTransferencias && m.esTransferencia) return acc;
+        if (desde && m.fecha < desde) return acc;
+        if (hasta && m.fecha > hasta) return acc;
+        return acc + m.montoCents;
+      }, 0);
+    }
+
+    calcularGastosCents(todosLosMovimientos, { excluirTransferencias = false, desde = null, hasta = null } = {}) {
+      return this.obtenerMovimientos(todosLosMovimientos).reduce((acc, m) => {
+        if (m.tipo !== 'gasto') return acc;
+        if (excluirTransferencias && m.esTransferencia) return acc;
+        if (desde && m.fecha < desde) return acc;
+        if (hasta && m.fecha > hasta) return acc;
+        return acc + m.montoCents;
+      }, 0);
+    }
+
+    toJSON() {
+      return {
+        id: this.id,
+        nombre: this.nombre,
+        tipo: this.tipo,
+        alias: this.alias,
+        ultimoAcceso: this.ultimoAcceso
+      };
+    }
+  }
+
+  class CuentaPrincipal extends Cuenta {
+    constructor(data) {
+      super({ ...data, tipo: 'principal' });
+    }
+    // Consolida TODOS los movimientos de todas las cuentas
+    obtenerMovimientos(todosLosMovimientos) {
+      return [...todosLosMovimientos]
+        .sort((a, b) => (b.fecha.localeCompare(a.fecha)) || ((b.createdAt || 0) - (a.createdAt || 0)));
+    }
+    // Balance neto consolidado (transferencias internas se netean a 0)
+    calcularBalanceCents(todosLosMovimientos) {
+      return todosLosMovimientos.reduce((acc, m) => acc + (m.tipo === 'ingreso' ? m.montoCents : -m.montoCents), 0);
+    }
+    // KPIs de ingresos/gastos excluyen transferencias internas por defecto
+    calcularIngresosCents(todosLosMovimientos, { excluirTransferencias = true, desde = null, hasta = null } = {}) {
+      return super.calcularIngresosCents(todosLosMovimientos, { excluirTransferencias, desde, hasta });
+    }
+    calcularGastosCents(todosLosMovimientos, { excluirTransferencias = true, desde = null, hasta = null } = {}) {
+      return super.calcularGastosCents(todosLosMovimientos, { excluirTransferencias, desde, hasta });
+    }
+  }
+
+  class CuentaCorriente extends Cuenta {
+    constructor(data) {
+      super({ ...data, tipo: 'corriente' });
+    }
+  }
+
+  class CuentaAhorro extends Cuenta {
+    constructor(data) {
+      super({ ...data, tipo: 'ahorro' });
+      this.metas = Array.isArray(data.metas) ? data.metas.map(g => ({
+        id: g.id || Utils.uid('meta'),
+        nombre: String(g.nombre || 'Mi meta').trim(),
+        montoObjetivoCents: Math.max(100, Math.round(Number(g.montoObjetivoCents) || 0)),
+        montoFijoGuardarCents: Math.max(0, Math.round(Number(g.montoFijoGuardarCents) || 0)),
+        frecuenciaFijo: ['diario', 'semanal', 'quincenal', 'mensual'].includes(g.frecuenciaFijo) ? g.frecuenciaFijo : 'mensual',
+        esPrincipal: Boolean(g.esPrincipal)
+      })) : [];
+    }
+
+    obtenerMetaPrincipal() {
+      return this.metas.find(m => m.esPrincipal) || this.metas[0] || null;
+    }
+
+    calcularProgresoMeta(meta, balanceCents) {
+      if (!meta || meta.montoObjetivoCents <= 0) {
+        return { pct: 0, faltanteCents: 0, ahorradoCents: 0, aportesRestantes: null, fechaEstimada: null };
+      }
+      const ahorradoCents = Math.max(0, balanceCents);
+      const pct = Math.min(100, (ahorradoCents / meta.montoObjetivoCents) * 100);
+      const faltanteCents = Math.max(0, meta.montoObjetivoCents - ahorradoCents);
+      let aportesRestantes = null;
+      let fechaEstimada = null;
+      if (faltanteCents > 0 && meta.montoFijoGuardarCents > 0) {
+        aportesRestantes = Math.ceil(faltanteCents / meta.montoFijoGuardarCents);
+        const daysMap = { diario: 1, semanal: 7, quincenal: 15, mensual: 30 };
+        const d = new Date();
+        d.setDate(d.getDate() + aportesRestantes * (daysMap[meta.frecuenciaFijo] || 30));
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        fechaEstimada = Utils.formatDateES(iso);
+      }
+      return { pct, faltanteCents, ahorradoCents, aportesRestantes, fechaEstimada };
+    }
+
+    toJSON() {
+      return { ...super.toJSON(), metas: this.metas };
+    }
+  }
+
+  function hydrateCuenta(raw) {
+    if (raw.tipo === 'principal') return new CuentaPrincipal(raw);
+    if (raw.tipo === 'ahorro') return new CuentaAhorro(raw);
+    return new CuentaCorriente(raw);
+  }
+
+  /* =========================================================================
+   * ESTADO, PERSISTENCIA (localStorage) Y DATOS DEMO
+   * ========================================================================= */
+  const STORAGE_KEY = 'girasol_finanzas_state_v1';
+
+  const CATEGORIAS_INGRESO = ['Salario', 'Transferencia', 'Intereses', 'Ventas', 'Otros'];
+  const CATEGORIAS_GASTO = ['Alimentación', 'Transporte', 'Servicios', 'Impuestos', 'Ocio', 'Salud', 'Compras', 'Otros'];
+
+  function createDemoState() {
+    const today = Utils.todayISO();
+    const ym = today.slice(0, 7);
+    const ctaPrincipal = new CuentaPrincipal({ id: 'cta_principal', nombre: 'Cuenta Principal', alias: '0001', ultimoAcceso: Date.now() - 5000 });
+    const ctaAhorro = new CuentaAhorro({
+      id: 'cta_ahorro',
+      nombre: 'Cuenta de Ahorro',
+      alias: '2194',
+      ultimoAcceso: Date.now(),
+      metas: [
+        {
+          id: 'meta_emergencia',
+          nombre: 'Fondo de Emergencia',
+          montoObjetivoCents: 1500000, // RD$ 15,000.00
+          montoFijoGuardarCents: 150000, // RD$ 1,500.00
+          frecuenciaFijo: 'quincenal',
+          esPrincipal: true
+        }
+      ]
+    });
+    const ctaCorriente = new CuentaCorriente({
+      id: 'cta_corriente',
+      nombre: 'Gastos Diarios',
+      alias: '8842',
+      ultimoAcceso: Date.now() - 2000
+    });
+
+    // Cuenta de Ahorro suma EXACTAMENTE RD$ 3,000.22 (1500.00 + 0.25 - 0.03 + 1500.00)
+    const movimientos = [
+      { id: 'm1', cuentaId: 'cta_ahorro', tipo: 'ingreso', esFijo: false, esTransferencia: false, nombre: 'Desde Otro Banco', categoria: 'Transferencia', montoCents: 150000, fecha: '2026-12-17', createdAt: 1765972800000 },
+      { id: 'm2', cuentaId: 'cta_ahorro', tipo: 'gasto', esFijo: false, esTransferencia: false, nombre: 'Retención 10% DGII', categoria: 'Impuestos', montoCents: 3, fecha: '2026-11-30', createdAt: 1764504000000 },
+      { id: 'm3', cuentaId: 'cta_ahorro', tipo: 'ingreso', esFijo: false, esTransferencia: false, nombre: 'Pago de Intereses', categoria: 'Intereses', montoCents: 25, fecha: '2026-11-30', createdAt: 1764503000000 },
+      { id: 'm4', cuentaId: 'cta_ahorro', tipo: 'ingreso', esFijo: false, esTransferencia: false, nombre: 'Desde Otro Banco', categoria: 'Transferencia', montoCents: 150000, fecha: '2026-11-27', createdAt: 1764244800000 },
+      // Cuenta corriente para probar el planificador
+      { id: 'm5', cuentaId: 'cta_corriente', tipo: 'ingreso', esFijo: true, esTransferencia: false, nombre: 'Nómina quincenal', categoria: 'Salario', montoCents: 1850000, fecha: `${ym}-01`, createdAt: Date.now() - 86400000 * 5 },
+      { id: 'm6', cuentaId: 'cta_corriente', tipo: 'gasto', esFijo: true, esTransferencia: false, nombre: 'Internet y Móvil', categoria: 'Servicios', montoCents: 245000, fecha: `${ym}-05`, createdAt: Date.now() - 86400000 * 4 },
+      { id: 'm7', cuentaId: 'cta_corriente', tipo: 'gasto', esFijo: false, esTransferencia: false, nombre: 'Supermercado', categoria: 'Alimentación', montoCents: 320000, fecha: `${ym}-10`, createdAt: Date.now() - 86400000 * 2 },
+      { id: 'm8', cuentaId: 'cta_corriente', tipo: 'gasto', esFijo: false, esTransferencia: false, nombre: 'Combustible', categoria: 'Transporte', montoCents: 125000, fecha: today, createdAt: Date.now() - 3600000 }
+    ];
+
+    return {
+      cuentas: [ctaPrincipal.toJSON(), ctaAhorro.toJSON(), ctaCorriente.toJSON()],
+      movimientos,
+      ultimaCuentaId: 'cta_ahorro',
+      ocultarSaldos: false,
+      planificador: {
+        origen: 'cta_corriente', // 'todas' | accountId | 'manual'
+        montoAsignadoCents: 1500000, // RD$ 15,000.00
+        reservaAhorroCents: 200000,  // RD$ 2,000.00
+        periodoBase: 'mensual',      // 'diario' | 'semanal' | 'mensual' | 'anual'
+        usarDiasRealesMes: true
+      }
+    };
+  }
+
+  function createEmptyState() {
+    return {
+      cuentas: [new CuentaPrincipal({ id: 'cta_principal', nombre: 'Cuenta Principal', alias: '0001' }).toJSON()],
+      movimientos: [],
+      ultimaCuentaId: 'cta_principal',
+      ocultarSaldos: false,
+      planificador: {
+        origen: 'todas',
+        montoAsignadoCents: 0,
+        reservaAhorroCents: 0,
+        periodoBase: 'mensual',
+        usarDiasRealesMes: true
+      }
+    };
+  }
+
+  const App = {
+    state: null,
+    cuentasObj: [],
+    currentTab: 'inicio',
+    subview: null, // null | { type: 'detalle', cuentaId } | { type: 'historial', cuentaId }
+    historialFilters: {
+      search: '',
+      preset: 'todo',
+      desde: '',
+      hasta: '',
+      tipo: 'todos', // 'todos' | 'ingreso' | 'gasto'
+      fijeza: 'todos' // 'todos' | 'fijo' | 'variable'
+    },
+
+    init() {
+      this.loadState();
+      this.registerManifestAndSW();
+      this.render();
+    },
+
+    loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.cuentas) && Array.isArray(parsed.movimientos)) {
+            this.state = parsed;
+            this.hydrateAll();
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('No se pudo leer localStorage, cargando demo.', e);
+      }
+      this.state = createDemoState();
+      this.saveState();
+      this.hydrateAll();
+    },
+
+    hydrateAll() {
+      this.cuentasObj = this.state.cuentas.map(hydrateCuenta);
+      if (!this.cuentasObj.some(c => c.id === this.state.ultimaCuentaId)) {
+        this.state.ultimaCuentaId = this.cuentasObj[0]?.id || null;
+      }
+    },
+
+    saveState() {
+      try {
+        this.state.cuentas = this.cuentasObj.length ? this.cuentasObj.map(c => c.toJSON()) : this.state.cuentas;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+      } catch (e) {
+        this.toast('Error al guardar en localStorage', 'error');
+      }
+    },
+
+    getCuenta(id) {
+      return this.cuentasObj.find(c => c.id === id) || null;
+    },
+
+    getPrincipal() {
+      return this.cuentasObj.find(c => c.tipo === 'principal') || null;
+    },
+
+    getTotalAhorradoCents() {
+      return this.cuentasObj
+        .filter(c => c.tipo === 'ahorro')
+        .reduce((sum, c) => sum + c.calcularBalanceCents(this.state.movimientos), 0);
+    },
+
+    getAllMetas() {
+      const list = [];
+      for (const c of this.cuentasObj) {
+        if (c.tipo === 'ahorro') {
+          const bal = c.calcularBalanceCents(this.state.movimientos);
+          for (const m of c.metas) {
+            list.push({ cuenta: c, meta: m, balanceCents: bal, progreso: c.calcularProgresoMeta(m, bal) });
+          }
+        }
+      }
+      return list;
+    },
+
+    getMetaFavorita() {
+      const all = this.getAllMetas();
+      return all.find(x => x.meta.esPrincipal) || all[0] || null;
+    },
+
+    setMetaFavorita(cuentaId, metaId) {
+      for (const c of this.cuentasObj) {
+        if (c.tipo === 'ahorro') {
+          for (const m of c.metas) {
+            m.esPrincipal = (c.id === cuentaId && m.id === metaId);
+          }
+        }
+      }
+      this.saveState();
+      this.toast('Meta principal actualizada');
+      this.render();
+    },
+
+    toggleHideBalances() {
+      this.state.ocultarSaldos = !this.state.ocultarSaldos;
+      this.saveState();
+      this.render();
+    },
+
+    switchTab(tab) {
+      this.currentTab = tab;
+      this.subview = null;
+      this.render();
+      const sc = document.getElementById('view-container');
+      if (sc) sc.scrollTop = 0;
+    },
+
+    openDetalle(cuentaId) {
+      const c = this.getCuenta(cuentaId);
+      if (!c) return;
+      c.ultimoAcceso = Date.now();
+      this.state.ultimaCuentaId = c.id;
+      this.saveState();
+      this.subview = { type: 'detalle', cuentaId };
+      this.render();
+      const sc = document.getElementById('view-container');
+      if (sc) sc.scrollTop = 0;
+    },
+
+    openHistorial(cuentaId) {
+      const c = this.getCuenta(cuentaId);
+      if (!c) return;
+      this.state.ultimaCuentaId = c.id;
+      this.saveState();
+      this.historialFilters = { search: '', preset: 'todo', desde: '', hasta: '', tipo: 'todos', fijeza: 'todos' };
+      this.subview = { type: 'historial', cuentaId };
+      this.render();
+      const sc = document.getElementById('view-container');
+      if (sc) sc.scrollTop = 0;
+    },
+
+    goBack() {
+      if (this.subview?.type === 'historial') {
+        this.subview = { type: 'detalle', cuentaId: this.subview.cuentaId };
+      } else {
+        this.subview = null;
+      }
+      this.render();
+    },
+
+    /* ---------------- PWA SERVICE WORKER ---------------- */
+    registerManifestAndSW() {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('No se pudo registrar el Service Worker:', err);
+        });
+      }
+    },
+
+    /* ---------------- TOAST Y MODALES ---------------- */
+    toast(msg, type = 'ok') {
+      const root = document.getElementById('toast-root');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-600 text-white' : (type === 'warn' ? 'bg-amber-500 text-ink' : 'bg-ink text-white');
+      el.className = `${bg} px-4 py-2.5 rounded-2xl text-sm font-semibold shadow-lg text-center animate-slide-up`;
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    },
+
+    openModal(html) {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `<div class="w-full max-w-[460px] bg-white rounded-t-[26px] sm:rounded-[26px] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] max-h-[90dvh] overflow-y-auto shadow-2xl animate-slide-up">${html}</div>`;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+      root.onclick = (e) => { if (e.target === root) this.closeModal(); };
+    },
+
+    closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+      root.innerHTML = '';
+    },
+
+    /* ---------------- CÁLCULOS PLANIFICADOR ---------------- */
+    calcPlannerMetrics() {
+      const p = this.state.planificador;
+      const daysInMonth = p.usarDiasRealesMes ? Utils.daysInCurrentMonth() : 30;
+      const disponibleOrigenCents = p.origen === 'todas'
+        ? this.cuentasObj.filter(c => c.tipo !== 'principal').reduce((s, c) => s + c.calcularBalanceCents(this.state.movimientos), 0)
+        : (p.origen === 'manual' ? p.montoAsignadoCents : (this.getCuenta(p.origen)?.calcularBalanceCents(this.state.movimientos) || 0));
+
+      const montoBase = p.origen === 'manual' ? p.montoAsignadoCents : Math.max(0, p.montoAsignadoCents);
+      const excesoSobreDisponible = p.origen !== 'manual' && montoBase > disponibleOrigenCents;
+      const gastablePeriodoCents = Math.max(0, montoBase - p.reservaAhorroCents);
+      const reservaCubreTodo = montoBase > 0 && p.reservaAhorroCents >= montoBase;
+
+      // Convertir presupuesto gastable del período base a diario/semanal/mensual/anual con razones consistentes
+      let diarioCents = 0;
+      if (p.periodoBase === 'diario') diarioCents = gastablePeriodoCents;
+      else if (p.periodoBase === 'semanal') diarioCents = Math.round(gastablePeriodoCents / 7);
+      else if (p.periodoBase === 'mensual') diarioCents = Math.round(gastablePeriodoCents / daysInMonth);
+      else diarioCents = Math.round(gastablePeriodoCents / 365);
+
+      const semanalCents = diarioCents * 7;
+      const mensualCents = diarioCents * daysInMonth;
+      const anualCents = diarioCents * 365;
+
+      // Gastos reales del mes actual (excluyendo transferencias)
+      const { start, end } = Utils.currentMonthRange();
+      const movsMes = this.state.movimientos.filter(m =>
+        m.tipo === 'gasto' && !m.esTransferencia && m.fecha >= start && m.fecha <= end &&
+        (p.origen === 'todas' || p.origen === 'manual' || m.cuentaId === p.origen)
+      );
+      const gastadoMesCents = movsMes.reduce((s, m) => s + m.montoCents, 0);
+      const fijosMensualesCents = this.state.movimientos
+        .filter(m => m.tipo === 'gasto' && m.esFijo && !m.esTransferencia && m.fecha >= start && m.fecha <= end)
+        .reduce((s, m) => s + m.montoCents, 0);
+
+      const restanteMesCents = mensualCents - gastadoMesCents;
+      const diaHoy = new Date().getDate();
+      const diasRestantes = Math.max(1, daysInMonth - diaHoy + 1);
+      const ritmoEsperadoPct = Math.min(100, (diaHoy / daysInMonth) * 100);
+      const consumoPct = mensualCents > 0 ? (gastadoMesCents / mensualCents) * 100 : (gastadoMesCents > 0 ? 100 : 0);
+      const margenDiarioRestanteCents = Math.round(restanteMesCents / diasRestantes);
+
+      let estado = 'En control';
+      let estadoColor = 'emerald';
+      if (consumoPct > 100) { estado = 'Excedido'; estadoColor = 'red'; }
+      else if (consumoPct > ritmoEsperadoPct + 10) { estado = 'Atención'; estadoColor = 'amber'; }
+
+      // Por categoría
+      const catMap = {};
+      for (const m of movsMes) {
+        catMap[m.categoria || 'Otros'] = (catMap[m.categoria || 'Otros'] || 0) + m.montoCents;
+      }
+      const categorias = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+
+      return {
+        daysInMonth, disponibleOrigenCents, excesoSobreDisponible, reservaCubreTodo,
+        diarioCents, semanalCents, mensualCents, anualCents,
+        gastadoMesCents, fijosMensualesCents, restanteMesCents,
+        ritmoEsperadoPct, consumoPct, margenDiarioRestanteCents,
+        estado, estadoColor, categorias
+      };
+    },
+
+    /* ---------------- RENDER PRINCIPAL ---------------- */
+    render() {
+      const container = document.getElementById('view-container');
+      const nav = document.getElementById('bottom-nav');
+
+      // Update nav active states
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isActive = !this.subview && btn.dataset.tab === this.currentTab;
+        btn.className = `nav-item flex flex-col items-center gap-1 py-1 transition-colors ${isActive ? 'text-emeraldApp font-bold' : 'text-slate-400 font-medium'}`;
+        const iconSpan = btn.querySelector('.nav-icon');
+        if (iconSpan) iconSpan.innerHTML = Utils.icon(iconSpan.dataset.icon, 'w-5 h-5');
+      });
+
+      if (nav) nav.style.display = this.subview ? 'none' : 'block';
+
+      if (this.subview?.type === 'detalle') {
+        container.innerHTML = this.renderDetalleView(this.subview.cuentaId);
+      } else if (this.subview?.type === 'historial') {
+        container.innerHTML = this.renderHistorialView(this.subview.cuentaId);
+        this.bindHistorialInputs();
+      } else if (this.currentTab === 'inicio') {
+        container.innerHTML = this.renderInicioView();
+        this.bindWidgetDots();
+      } else if (this.currentTab === 'meta') {
+        container.innerHTML = this.renderMetaView();
+      } else if (this.currentTab === 'planificador') {
+        container.innerHTML = this.renderPlanificadorView();
+      } else {
+        // Tab Menú: completamente EN BLANCO en esta primera versión
+        container.innerHTML = `<div class="min-h-[80dvh] bg-bgApp"></div>`;
+      }
+    },
+
+    /* ---------------- VISTA 1: INICIO ---------------- */
+    renderInicioView() {
+      const hide = this.state.ocultarSaldos;
+      const ultimaCuenta = this.getCuenta(this.state.ultimaCuentaId) || this.cuentasObj[0];
+      const totalAhorrado = this.getTotalAhorradoCents();
+      const metaFav = this.getMetaFavorita();
+      const plan = this.calcPlannerMetrics();
+      const estadoBadge = plan.estadoColor === 'emerald'
+        ? 'bg-mintSoft text-emeraldApp'
+        : (plan.estadoColor === 'amber' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-700');
+
+      const accountCards = this.cuentasObj.map(c => {
+        const bal = c.calcularBalanceCents(this.state.movimientos);
+        const typeBadge = c.tipo === 'principal'
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emeraldApp text-white">Principal</span>'
+          : (c.tipo === 'ahorro'
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Ahorro</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-mintSoft text-emeraldDark">Corriente</span>');
+        let progressBar = '';
+        if (c.tipo === 'ahorro') {
+          const mp = c.obtenerMetaPrincipal();
+          if (mp) {
+            const prog = c.calcularProgresoMeta(mp, bal);
+            progressBar = `
+              <div class="mt-2.5">
+                <div class="flex justify-between text-[10px] text-muted font-medium mb-1">
+                  <span class="truncate max-w-[115px]">${Utils.escapeHTML(mp.nombre)}</span>
+                  <span class="tabular-nums font-bold text-emeraldApp">${Math.round(prog.pct)}%</span>
+                </div>
+                <div class="h-1.5 w-full bg-mintSoft rounded-full overflow-hidden">
+                  <div class="h-full bg-emeraldApp rounded-full" style="width:${prog.pct}%"></div>
+                </div>
+              </div>`;
+          }
+        }
+        const ico = c.tipo === 'principal' ? 'layers' : (c.tipo === 'ahorro' ? 'piggy' : 'wallet');
+        return `
+          <button onclick="App.openDetalle('${c.id}')" class="snap-start shrink-0 w-[230px] card-surface p-4 text-left flex flex-col justify-between active:scale-[0.98] transition-transform">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="w-8 h-8 rounded-xl bg-mintSoft text-emeraldApp flex items-center justify-center">${Utils.icon(ico, 'w-4 h-4')}</div>
+                ${typeBadge}
+              </div>
+              <div class="font-bold text-sm text-ink truncate">${Utils.escapeHTML(c.nombre)}</div>
+              <div class="text-xs text-muted">*${Utils.escapeHTML(c.alias)}</div>
+            </div>
+            <div class="mt-3">
+              <div class="text-[11px] text-muted">Disponible</div>
+              <div class="text-lg font-extrabold text-ink tabular-nums tracking-tight">${Utils.formatCents(bal, { hideBalances: hide })}</div>
+              ${progressBar}
+            </div>
+          </button>`;
+      }).join('');
+
+      return `
+        <!-- Header Limpio Girasol Esmeralda (Sin '?' ni campana) -->
+        <header class="relative bg-mintHeader px-5 safe-top pb-5 overflow-hidden">
+          ${Utils.headerBotanicalSVG()}
+          <div class="relative z-10 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="avatar-ring">
+                <div class="w-11 h-11 rounded-full bg-emeraldApp text-white font-extrabold text-sm flex items-center justify-center shadow-inner">MA</div>
+              </div>
+              ${Utils.sunflowerSVG(36)}
+            </div>
+          </div>
+          <h1 class="relative z-10 mt-3 text-[26px] font-extrabold text-ink tracking-tight">Hola, Aurora</h1>
+        </header>
+
+        <div class="px-4 space-y-5 mt-4">
+          <!-- Maneja tus cuentas -->
+          <section>
+            <div class="flex items-center justify-between px-1 mb-3">
+              <h2 class="text-[17px] font-bold text-ink">Maneja tus cuentas</h2>
+              <div class="flex items-center gap-2">
+                <button onclick="App.toggleHideBalances()" aria-label="Mostrar u ocultar saldos" class="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-emeraldApp">
+                  ${Utils.icon(hide ? 'eyeOff' : 'eye', 'w-4 h-4')}
+                </button>
+                <button onclick="App.openGestorCuentasModal()" class="text-sm font-bold text-emeraldApp hover:underline">Ver todas</button>
+              </div>
+            </div>
+            <div class="flex gap-3 overflow-x-auto no-scrollbar snap-x-mandatory pb-2 -mx-1 px-1">
+              ${accountCards}
+              <button onclick="App.openCuentaFormModal()" class="snap-start shrink-0 w-[135px] rounded-[22px] border-2 border-dashed border-emeraldApp/35 bg-white/70 p-4 flex flex-col items-center justify-center gap-2 text-emeraldApp font-bold text-xs active:scale-95 transition">
+                <div class="w-10 h-10 rounded-full bg-mintSoft flex items-center justify-center">${Utils.icon('plus', 'w-5 h-5')}</div>
+                <span>+ Nueva cuenta</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ¿Qué quieres hacer? -->
+          <section>
+            <div class="flex items-center justify-between px-1 mb-3">
+              <h2 class="text-[17px] font-bold text-ink">¿Qué quieres hacer?</h2>
+              ${ultimaCuenta ? `<span class="text-[11px] font-semibold text-emeraldApp bg-mintSoft px-2.5 py-0.5 rounded-full truncate max-w-[140px]">${Utils.escapeHTML(ultimaCuenta.nombre)}</span>` : ''}
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <button onclick="App.quickAction('ingreso')" class="flex flex-col items-center gap-2 group">
+                <div class="w-full aspect-square max-w-[78px] rounded-[18px] bg-mintSoft text-emeraldApp flex items-center justify-center shadow-sm group-active:scale-95 transition">
+                  ${Utils.icon('plus', 'w-6 h-6')}
+                </div>
+                <span class="text-[12px] font-semibold text-ink text-center leading-tight">Registrar ingreso</span>
+              </button>
+              <button onclick="App.quickAction('gasto')" class="flex flex-col items-center gap-2 group">
+                <div class="w-full aspect-square max-w-[78px] rounded-[18px] bg-mintSoft text-emeraldApp flex items-center justify-center shadow-sm group-active:scale-95 transition">
+                  ${Utils.icon('minus', 'w-6 h-6')}
+                </div>
+                <span class="text-[12px] font-semibold text-ink text-center leading-tight">Registrar gasto</span>
+              </button>
+              <button onclick="App.quickAction('historial')" class="flex flex-col items-center gap-2 group">
+                <div class="w-full aspect-square max-w-[78px] rounded-[18px] bg-mintSoft text-emeraldApp flex items-center justify-center shadow-sm group-active:scale-95 transition">
+                  ${Utils.icon('history', 'w-6 h-6')}
+                </div>
+                <span class="text-[12px] font-semibold text-ink text-center leading-tight">Últimos movimientos</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Widget doble deslizable -->
+          <section class="pb-2">
+            <div id="home-widgets-scroll" class="flex overflow-x-auto no-scrollbar snap-x-mandatory gap-3 -mx-1 px-1">
+              <!-- Slide 1: Resumen de Ahorros -->
+              <div onclick="App.switchTab('meta')" class="snap-start shrink-0 w-full hero-gradient rounded-[24px] p-5 text-white relative overflow-hidden cursor-pointer shadow-lg">
+                ${Utils.heroCornersSVG()}
+                <div class="relative z-10 flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-emerald-100">Resumen de Ahorros</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sunflower text-ink">Meta</span>
+                </div>
+                <div class="relative z-10 text-2xl font-extrabold tabular-nums mt-1">${Utils.formatCents(totalAhorrado, { hideBalances: hide })}</div>
+                <div class="relative z-10 mt-3">
+                  ${metaFav ? `
+                    <div class="flex justify-between text-xs text-emerald-50 mb-1">
+                      <span class="font-semibold truncate pr-2">${Utils.escapeHTML(metaFav.meta.nombre)}</span>
+                      <span class="tabular-nums font-bold">${Math.round(metaFav.progreso.pct)}%</span>
+                    </div>
+                    <div class="h-2 w-full bg-white/20 rounded-full overflow-hidden">
+                      <div class="h-full bg-sunflower rounded-full" style="width:${metaFav.progreso.pct}%"></div>
+                    </div>` : `<div class="text-xs text-emerald-100">Crea una cuenta de ahorro para fijar tu meta favorita.</div>`}
+                </div>
+              </div>
+
+              <!-- Slide 2: Resumen de Planificación -->
+              <div onclick="App.switchTab('planificador')" class="snap-start shrink-0 w-full card-surface p-5 border border-emeraldApp/15 cursor-pointer relative overflow-hidden">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emeraldApp">Resumen de Planificación</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${estadoBadge}">${plan.estado}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 mt-2">
+                  <div>
+                    <div class="text-[11px] text-muted">Presupuesto mensual</div>
+                    <div class="text-lg font-extrabold text-ink tabular-nums">${Utils.formatCents(plan.mensualCents, { hideBalances: hide })}</div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-muted">Margen diario</div>
+                    <div class="text-lg font-extrabold ${plan.margenDiarioRestanteCents < 0 ? 'text-red-600' : 'text-emeraldApp'} tabular-nums">${Utils.formatCents(plan.margenDiarioRestanteCents, { hideBalances: hide })}</div>
+                  </div>
+                </div>
+                <div class="mt-3 h-2 w-full bg-mintSoft rounded-full overflow-hidden">
+                  <div class="h-full ${plan.estadoColor === 'red' ? 'bg-red-500' : (plan.estadoColor === 'amber' ? 'bg-amber-400' : 'bg-emeraldApp')} rounded-full" style="width:${Math.min(100, plan.consumoPct)}%"></div>
+                </div>
+              </div>
+            </div>
+            <!-- 2 dots clicables -->
+            <div class="flex items-center justify-center gap-2 mt-3">
+              <button data-slide="0" onclick="App.scrollWidgetTo(0)" class="widget-dot w-5 h-1.5 rounded-full bg-emeraldApp transition-all"></button>
+              <button data-slide="1" onclick="App.scrollWidgetTo(1)" class="widget-dot w-1.5 h-1.5 rounded-full bg-emeraldApp/25 transition-all"></button>
+            </div>
+          </section>
+        </div>`;
+    },
+
+    bindWidgetDots() {
+      const sc = document.getElementById('home-widgets-scroll');
+      if (!sc) return;
+      sc.addEventListener('scroll', () => {
+        const idx = Math.round(sc.scrollLeft / Math.max(1, sc.clientWidth * 0.8));
+        document.querySelectorAll('.widget-dot').forEach((d, i) => {
+          d.className = `widget-dot h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-emeraldApp' : 'w-1.5 bg-emeraldApp/25'}`;
+        });
+      }, { passive: true });
+    },
+
+    scrollWidgetTo(idx) {
+      const sc = document.getElementById('home-widgets-scroll');
+      if (!sc) return;
+      sc.scrollTo({ left: idx * sc.clientWidth, behavior: 'smooth' });
+    },
+
+    quickAction(kind) {
+      const cta = this.getCuenta(this.state.ultimaCuentaId) || this.cuentasObj[0];
+      if (!cta) return this.toast('Crea una cuenta primero', 'warn');
+      if (kind === 'historial') return this.openHistorial(cta.id);
+      this.openMovimientoModal(cta.id, kind);
+    },
+
+    /* ---------------- VISTA 2: META ---------------- */
+    renderMetaView() {
+      const hide = this.state.ocultarSaldos;
+      const fav = this.getMetaFavorita();
+      const allMetas = this.getAllMetas();
+
+      let heroHTML = '';
+      if (fav) {
+        const { cuenta, meta, balanceCents, progreso } = fav;
+        const r = 46;
+        const circ = 2 * Math.PI * r;
+        const offset = circ - (progreso.pct / 100) * circ;
+        heroHTML = `
+          <div class="hero-gradient rounded-[26px] p-5 text-white relative overflow-hidden shadow-lg">
+            ${Utils.heroCornersSVG()}
+            <div class="relative z-10 flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sunflower text-ink flex items-center gap-1">${Utils.icon('starFill', 'w-3 h-3')} Meta Favorita</span>
+              <span class="text-xs text-emerald-100 font-semibold">${Utils.escapeHTML(cuenta.nombre)}</span>
+            </div>
+            <div class="relative z-10 flex items-center gap-4">
+              <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+                <svg class="w-28 h-28 -rotate-90" viewBox="0 0 110 110">
+                  <circle cx="55" cy="55" r="${r}" stroke="rgba(255,255,255,0.2)" stroke-width="9" fill="none"/>
+                  <circle cx="55" cy="55" r="${r}" stroke="#F4B400" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="text-xl font-extrabold tabular-nums">${Math.round(progreso.pct)}%</span>
+                  <span class="text-[10px] text-emerald-100">logrado</span>
+                </div>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="text-lg font-extrabold truncate">${Utils.escapeHTML(meta.nombre)}</h2>
+                <div class="mt-2 space-y-1 text-xs">
+                  <div class="flex justify-between"><span class="text-emerald-100">Ahorrado</span><span class="font-bold tabular-nums">${Utils.formatCents(balanceCents, { hideBalances: hide })}</span></div>
+                  <div class="flex justify-between"><span class="text-emerald-100">Objetivo</span><span class="font-bold tabular-nums">${Utils.formatCents(meta.montoObjetivoCents, { hideBalances: hide })}</span></div>
+                  <div class="flex justify-between"><span class="text-emerald-100">Faltante</span><span class="font-bold text-sunflower tabular-nums">${Utils.formatCents(progreso.faltanteCents, { hideBalances: hide })}</span></div>
+                </div>
+              </div>
+            </div>
+            ${meta.montoFijoGuardarCents > 0 ? `
+              <div class="relative z-10 mt-4 bg-white/15 rounded-2xl px-3.5 py-2.5 text-xs flex items-center justify-between">
+                <span>Aporte fijo: <strong>${Utils.formatCents(meta.montoFijoGuardarCents)}</strong> (${meta.frecuenciaFijo})</span>
+                <span class="text-sunflower font-bold">${progreso.fechaEstimada ? `Est. ${progreso.fechaEstimada}` : '¡Completada!'}</span>
+              </div>` : ''}
+            <div class="relative z-10 grid grid-cols-3 gap-2 mt-4">
+              <button onclick="App.openMovimientoModal('${cuenta.id}', 'ingreso', 'Aporte a ${Utils.escapeHTML(meta.nombre)}')" class="bg-sunflower text-ink font-bold text-xs py-2.5 rounded-xl active:scale-95 transition">+ Aportar</button>
+              <button onclick="App.openMetaFormModal('${cuenta.id}', '${meta.id}')" class="bg-white/20 text-white font-bold text-xs py-2.5 rounded-xl active:scale-95 transition">Editar</button>
+              <button onclick="App.openDetalle('${cuenta.id}')" class="bg-white text-emeraldDeep font-bold text-xs py-2.5 rounded-xl active:scale-95 transition">Ver cuenta</button>
+            </div>
+          </div>`;
+      } else {
+        heroHTML = `
+          <div class="card-surface p-6 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-mintSoft text-emeraldApp mx-auto flex items-center justify-center mb-3">${Utils.icon('target', 'w-6 h-6')}</div>
+            <h2 class="font-bold text-ink">Sin metas de ahorro aún</h2>
+            <p class="text-xs text-muted mt-1 mb-4">Crea una cuenta de ahorro y agrega tu primera meta para ver su medidor aquí.</p>
+            <button onclick="App.openCuentaFormModal(null, 'ahorro')" class="px-5 py-2.5 rounded-xl bg-emeraldApp text-white font-bold text-sm">Crear cuenta de ahorro</button>
+          </div>`;
+      }
+
+      const listHTML = allMetas.map(({ cuenta, meta, progreso }) => `
+        <div class="card-surface p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1" onclick="App.openDetalle('${cuenta.id}')">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-ink truncate">${Utils.escapeHTML(meta.nombre)}</span>
+              ${meta.esPrincipal ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Favorita</span>' : ''}
+            </div>
+            <div class="text-xs text-muted mt-0.5">${Utils.escapeHTML(cuenta.nombre)} • Obj: <span class="tabular-nums font-semibold">${Utils.formatCents(meta.montoObjetivoCents, { hideBalances: hide })}</span></div>
+            <div class="mt-2 h-1.5 w-full bg-mintSoft rounded-full overflow-hidden">
+              <div class="h-full bg-emeraldApp rounded-full" style="width:${progreso.pct}%"></div>
+            </div>
+          </div>
+          <button onclick="App.setMetaFavorita('${cuenta.id}', '${meta.id}')" aria-label="Elegir favorita"
+            class="w-10 h-10 rounded-xl ${meta.esPrincipal ? 'bg-amber-100 text-amber-500' : 'bg-mintSoft text-emeraldApp/50'} flex items-center justify-center shrink-0">
+            ${Utils.icon(meta.esPrincipal ? 'starFill' : 'star', 'w-5 h-5')}
+          </button>
+        </div>`).join('');
+
+      return `
+        <header class="bg-mintHeader px-5 safe-top pb-4">
+          <h1 class="text-2xl font-extrabold text-ink">Metas de Ahorro</h1>
+          <p class="text-xs text-muted mt-0.5">Elige tu meta favorita para destacarla</p>
+        </header>
+        <div class="px-4 py-4 space-y-4">
+          ${heroHTML}
+          <div>
+            <div class="flex items-center justify-between px-1 mb-2">
+              <h3 class="font-bold text-sm text-ink">Todas las metas (${allMetas.length})</h3>
+            </div>
+            <div class="space-y-3">${listHTML || '<div class="text-center text-xs text-muted py-6">No hay metas registradas.</div>'}</div>
+          </div>
+        </div>`;
+    },
+
+    /* ---------------- VISTA 3: PLANIFICADOR ---------------- */
+    renderPlanificadorView() {
+      const p = this.state.planificador;
+      const m = this.calcPlannerMetrics();
+      const semaforoCls = m.estadoColor === 'emerald'
+        ? 'bg-mintSoft text-emeraldApp'
+        : (m.estadoColor === 'amber' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-700');
+      const barCls = m.estadoColor === 'emerald' ? 'bg-emeraldApp' : (m.estadoColor === 'amber' ? 'bg-amber-400' : 'bg-red-500');
+
+      const opcionesOrigen = `
+        <option value="todas" ${p.origen === 'todas' ? 'selected' : ''}>Todas las cuentas</option>
+        <option value="manual" ${p.origen === 'manual' ? 'selected' : ''}>Monto manual</option>
+        ${this.cuentasObj.filter(c => c.tipo !== 'principal').map(c =>
+          `<option value="${c.id}" ${p.origen === c.id ? 'selected' : ''}>${Utils.escapeHTML(c.nombre)} (*${Utils.escapeHTML(c.alias)})</option>`
+        ).join('')}`;
+
+      const maxCat = m.categorias[0]?.[1] || 1;
+      const catsHTML = m.categorias.length ? m.categorias.map(([cat, cents]) => `
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-semibold text-ink">${Utils.escapeHTML(cat)}</span>
+            <span class="font-bold tabular-nums text-muted">${Utils.formatCents(cents)}</span>
+          </div>
+          <div class="h-2 w-full bg-mintSoft rounded-full overflow-hidden">
+            <div class="h-full bg-emeraldApp rounded-full" style="width:${Math.min(100, (cents / maxCat) * 100)}%"></div>
+          </div>
+        </div>`).join('') : '<div class="text-xs text-muted text-center py-3">Sin gastos registrados en el mes actual.</div>';
+
+      return `
+        <header class="bg-mintHeader px-5 safe-top pb-4">
+          <h1 class="text-2xl font-extrabold text-ink">Planificador</h1>
+          <p class="text-xs text-muted mt-0.5">Calcula tu ritmo diario y semanal</p>
+        </header>
+        <div class="px-4 py-4 space-y-4">
+          <!-- Configurador -->
+          <div class="card-surface p-4 space-y-3">
+            <h2 class="font-bold text-sm text-ink">Configurar presupuesto</h2>
+            <div>
+              <label class="text-[11px] font-semibold text-muted block mb-1">Origen del dinero</label>
+              <select id="plan-origen" onchange="App.updatePlanner()" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+                ${opcionesOrigen}
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-[11px] font-semibold text-muted block mb-1">Monto asignado (RD$)</label>
+                <input id="plan-monto" type="text" inputmode="decimal" value="${(p.montoAsignadoCents / 100).toFixed(2)}" onchange="App.updatePlanner()"
+                  class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold tabular-nums bg-bgApp">
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-muted block mb-1">Reserva ahorro (RD$)</label>
+                <input id="plan-reserva" type="text" inputmode="decimal" value="${(p.reservaAhorroCents / 100).toFixed(2)}" onchange="App.updatePlanner()"
+                  class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold tabular-nums bg-bgApp">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div>
+                <label class="text-[11px] font-semibold text-muted block mb-1">Período base</label>
+                <select id="plan-periodo" onchange="App.updatePlanner()" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold bg-bgApp">
+                  <option value="diario" ${p.periodoBase === 'diario' ? 'selected' : ''}>Diario</option>
+                  <option value="semanal" ${p.periodoBase === 'semanal' ? 'selected' : ''}>Semanal</option>
+                  <option value="mensual" ${p.periodoBase === 'mensual' ? 'selected' : ''}>Mensual</option>
+                  <option value="anual" ${p.periodoBase === 'anual' ? 'selected' : ''}>Anual</option>
+                </select>
+              </div>
+              <label class="flex items-center gap-2 text-xs font-semibold text-ink mt-4 cursor-pointer">
+                <input id="plan-dias-reales" type="checkbox" ${p.usarDiasRealesMes ? 'checked' : ''} onchange="App.updatePlanner()" class="w-4 h-4 accent-emeraldApp">
+                Días reales (${Utils.daysInCurrentMonth()})
+              </label>
+            </div>
+            ${m.excesoSobreDisponible ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-800">Aviso: Asignaste más dinero del disponible en el origen (${Utils.formatCents(m.disponibleOrigenCents)}).</div>` : ''}
+            ${m.reservaCubreTodo ? `<div class="p-2.5 rounded-xl bg-red-50 border border-red-200 text-[11px] font-semibold text-red-700">Aviso: La reserva de ahorro cubre todo el monto asignado (gastable RD$ 0.00).</div>` : ''}
+          </div>
+
+          <!-- Grid desglose -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="card-surface p-3.5"><div class="text-[11px] text-muted">Diario</div><div class="text-base font-extrabold text-emeraldApp tabular-nums">${Utils.formatCents(m.diarioCents)}</div></div>
+            <div class="card-surface p-3.5"><div class="text-[11px] text-muted">Semanal</div><div class="text-base font-extrabold text-ink tabular-nums">${Utils.formatCents(m.semanalCents)}</div></div>
+            <div class="card-surface p-3.5"><div class="text-[11px] text-muted">Mensual</div><div class="text-base font-extrabold text-ink tabular-nums">${Utils.formatCents(m.mensualCents)}</div></div>
+            <div class="card-surface p-3.5"><div class="text-[11px] text-muted">Anual</div><div class="text-base font-extrabold text-ink tabular-nums">${Utils.formatCents(m.anualCents)}</div></div>
+          </div>
+
+          <!-- Visualizador de acoplamiento -->
+          <div class="card-surface p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-sm text-ink">Acoplamiento del mes</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${semaforoCls}">${m.estado}</span>
+            </div>
+            <div class="relative pt-3">
+              <div class="h-3 w-full bg-mintSoft rounded-full overflow-hidden">
+                <div class="h-full ${barCls} rounded-full transition-all" style="width:${Math.min(100, m.consumoPct)}%"></div>
+              </div>
+              <!-- Marcador de ritmo esperado hoy -->
+              <div class="absolute top-1.5 bottom-0 w-0.5 bg-ink" style="left:${m.ritmoEsperadoPct}%">
+                <span class="absolute -top-3.5 -translate-x-1/2 text-[9px] font-bold text-ink whitespace-nowrap">Hoy</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+              <div class="bg-bgApp rounded-xl p-2"><div class="text-[10px] text-muted">Gastado</div><div class="text-xs font-extrabold text-ink tabular-nums">${Utils.formatCents(m.gastadoMesCents)}</div></div>
+              <div class="bg-bgApp rounded-xl p-2"><div class="text-[10px] text-muted">Restante</div><div class="text-xs font-extrabold ${m.restanteMesCents < 0 ? 'text-red-600' : 'text-emeraldApp'} tabular-nums">${Utils.formatCents(m.restanteMesCents)}</div></div>
+              <div class="bg-bgApp rounded-xl p-2"><div class="text-[10px] text-muted">Margen/día</div><div class="text-xs font-extrabold ${m.margenDiarioRestanteCents < 0 ? 'text-red-600' : 'text-emeraldApp'} tabular-nums">${Utils.formatCents(m.margenDiarioRestanteCents)}</div></div>
+            </div>
+            ${m.fijosMensualesCents > 0 ? `<div class="text-[11px] bg-mintSoft text-emeraldDark rounded-xl px-3 py-2 font-semibold">Gastos fijos mensuales activos: ${Utils.formatCents(m.fijosMensualesCents)}</div>` : ''}
+          </div>
+
+          <!-- Gráfico por categoría -->
+          <div class="card-surface p-4 space-y-3">
+            <h2 class="font-bold text-sm text-ink">Gastos por categoría (este mes)</h2>
+            <div class="space-y-2.5">${catsHTML}</div>
+          </div>
+        </div>`;
+    },
+
+    updatePlanner() {
+      const origen = document.getElementById('plan-origen')?.value || 'todas';
+      const monto = Utils.parseAmountToCents(document.getElementById('plan-monto')?.value);
+      const reserva = Utils.parseAmountToCents(document.getElementById('plan-reserva')?.value);
+      const periodoBase = document.getElementById('plan-periodo')?.value || 'mensual';
+      const usarDiasRealesMes = Boolean(document.getElementById('plan-dias-reales')?.checked);
+
+      this.state.planificador = {
+        origen,
+        montoAsignadoCents: Number.isFinite(monto) && monto >= 0 ? monto : 0,
+        reservaAhorroCents: Number.isFinite(reserva) && reserva >= 0 ? reserva : 0,
+        periodoBase,
+        usarDiasRealesMes
+      };
+      this.saveState();
+      this.render();
+    },
+
+    /* ---------------- SUBVISTA: DETALLE DE CUENTA ---------------- */
+    renderDetalleView(cuentaId) {
+      const c = this.getCuenta(cuentaId);
+      if (!c) { this.subview = null; return this.renderInicioView(); }
+      const hide = this.state.ocultarSaldos;
+      const bal = c.calcularBalanceCents(this.state.movimientos);
+      const { start, end } = Utils.currentMonthRange();
+      const movs = c.obtenerMovimientos(this.state.movimientos);
+
+      let pillText = '';
+      let infoStrip = '';
+      if (c.tipo === 'principal') {
+        pillText = `Total ahorrado: ${Utils.formatCents(this.getTotalAhorradoCents(), { hideBalances: hide })}`;
+        const subCount = this.cuentasObj.filter(x => x.tipo !== 'principal').length;
+        infoStrip = `<span class="text-sm font-semibold text-ink">Cuentas consolidadas</span><span class="px-3 py-1 rounded-full bg-mintSoft text-emeraldApp text-xs font-bold">${subCount}</span>`;
+      } else if (c.tipo === 'ahorro') {
+        const mp = c.obtenerMetaPrincipal();
+        const prog = mp ? c.calcularProgresoMeta(mp, bal) : null;
+        pillText = mp ? `Meta ${Math.round(prog.pct)}% • ${Utils.escapeHTML(mp.nombre)}` : 'Sin meta asignada';
+        infoStrip = mp
+          ? `<span class="text-sm font-semibold text-ink">Aporte fijo (${mp.frecuenciaFijo})</span><button onclick="App.openMovimientoModal('${c.id}', 'ingreso', 'Aporte fijo: ${Utils.escapeHTML(mp.nombre)}', ${mp.montoFijoGuardarCents})" class="px-3 py-1 rounded-full bg-mintSoft text-emeraldApp text-xs font-bold tabular-nums">+ ${Utils.formatCents(mp.montoFijoGuardarCents)}</button>`
+          : `<span class="text-sm font-semibold text-ink">Meta de ahorro</span><button onclick="App.openMetaFormModal('${c.id}')" class="px-3 py-1 rounded-full bg-mintSoft text-emeraldApp text-xs font-bold">+ Agregar meta</button>`;
+      } else {
+        const ingMes = c.calcularIngresosCents(this.state.movimientos, { desde: start, hasta: end });
+        const gasMes = c.calcularGastosCents(this.state.movimientos, { desde: start, hasta: end });
+        const neto = ingMes - gasMes;
+        pillText = `Neto del mes: ${Utils.formatCents(neto, { showSign: true, hideBalances: hide })}`;
+        infoStrip = `<span class="text-sm font-semibold text-ink">Flujo del mes</span><span class="px-3 py-1 rounded-full bg-mintSoft text-emeraldApp text-xs font-bold tabular-nums">${Utils.formatCents(neto, { showSign: true, hideBalances: hide })}</span>`;
+      }
+
+      // Tarjeta de metas si es CuentaAhorro
+      let metasCard = '';
+      if (c.tipo === 'ahorro') {
+        metasCard = `
+          <div class="card-surface p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm text-ink">Metas de ahorro</h3>
+              <button onclick="App.openMetaFormModal('${c.id}')" class="text-xs font-bold text-emeraldApp">+ Agregar meta</button>
+            </div>
+            ${c.metas.length ? c.metas.map(meta => {
+              const prog = c.calcularProgresoMeta(meta, bal);
+              return `
+                <div class="p-3 rounded-2xl bg-bgApp space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-bold text-xs text-ink truncate">${Utils.escapeHTML(meta.nombre)}</div>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="App.setMetaFavorita('${c.id}', '${meta.id}')" class="text-amber-500">${Utils.icon(meta.esPrincipal ? 'starFill' : 'star', 'w-4 h-4')}</button>
+                      <button onclick="App.openMetaFormModal('${c.id}', '${meta.id}')" class="text-emeraldApp">${Utils.icon('edit', 'w-4 h-4')}</button>
+                    </div>
+                  </div>
+                  <div class="h-2 w-full bg-mintSoft rounded-full overflow-hidden">
+                    <div class="h-full bg-emeraldApp rounded-full" style="width:${prog.pct}%"></div>
+                  </div>
+                  <div class="flex justify-between text-[11px] text-muted tabular-nums">
+                    <span>${Math.round(prog.pct)}% (${Utils.formatCents(prog.ahorradoCents, { hideBalances: hide })})</span>
+                    <span>Obj: ${Utils.formatCents(meta.montoObjetivoCents, { hideBalances: hide })}</span>
+                  </div>
+                </div>`;
+            }).join('') : '<div class="text-xs text-muted">Aún no hay metas en esta cuenta.</div>'}
+          </div>`;
+      }
+
+      const recentHTML = movs.slice(0, 12).map(m => {
+        const origin = c.tipo === 'principal' ? this.getCuenta(m.cuentaId) : null;
+        return `
+          <button onclick="App.openMovimientoModal('${m.cuentaId}', '${m.tipo}', '', 0, '${m.id}')" class="w-full flex items-center justify-between gap-3 py-3 border-b border-slate-100 last:border-0 text-left">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full ${m.tipo === 'ingreso' ? 'bg-mintSoft text-emeraldApp' : 'bg-slate-100 text-ink'} flex items-center justify-center shrink-0">
+                ${Utils.icon(m.tipo === 'ingreso' ? 'arrowDownLeft' : 'arrowUpRight', 'w-4 h-4')}
+              </div>
+              <div class="min-w-0">
+                <div class="font-semibold text-sm text-ink truncate">${Utils.escapeHTML(m.nombre)}</div>
+                <div class="flex items-center flex-wrap gap-1.5 text-[11px] text-muted mt-0.5">
+                  <span>${Utils.formatDateES(m.fecha)}</span>
+                  ${m.esFijo ? '<span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Fijo</span>' : ''}
+                  ${origin ? `<span class="px-1.5 py-0.2 rounded bg-mintSoft text-emeraldDark font-bold text-[10px]">${Utils.escapeHTML(origin.nombre)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="text-sm font-extrabold tabular-nums shrink-0 ${m.tipo === 'ingreso' ? 'text-emeraldApp' : 'text-ink'}">
+              ${Utils.formatCents(m.tipo === 'ingreso' ? m.montoCents : -m.montoCents, { showSign: true, hideBalances: hide })}
+            </div>
+          </button>`;
+      }).join('');
+
+      return `
+        <header class="bg-mintHeader px-4 safe-top-sm pb-3 flex items-center justify-between">
+          <button onclick="App.goBack()" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-ink">${Utils.icon('back', 'w-5 h-5')}</button>
+          <div class="font-extrabold text-[15px] text-ink truncate px-2">${Utils.escapeHTML(c.nombre)} <span class="text-muted font-semibold">*${Utils.escapeHTML(c.alias)}</span></div>
+          <button onclick="App.toggleHideBalances()" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-emeraldApp">${Utils.icon(hide ? 'eyeOff' : 'eye', 'w-5 h-5')}</button>
+        </header>
+
+        <div class="px-4 py-3 space-y-4">
+          <!-- Hero Card -->
+          <div class="hero-gradient rounded-[24px] p-5 text-white text-center relative overflow-hidden shadow-lg">
+            ${Utils.heroCornersSVG()}
+            <div class="relative z-10 text-xs font-medium text-emerald-100">Balance disponible</div>
+            <div class="relative z-10 text-[30px] font-extrabold tabular-nums tracking-tight my-1">${Utils.formatCents(bal, { hideBalances: hide })}</div>
+            <div class="relative z-10 inline-flex items-center px-4 py-1.5 rounded-full bg-white/15 text-xs font-semibold mt-1">${pillText}</div>
+          </div>
+
+          <!-- Franja blanca informativa -->
+          <div class="card-surface px-4 py-3 flex items-center justify-between">${infoStrip}</div>
+
+          <!-- 4 Botones cuadrados menta -->
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="App.openMovimientoModal('${c.id}', 'ingreso')" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl bg-mintSoft text-emeraldApp flex items-center justify-center shadow-sm">${Utils.icon('plus', 'w-5 h-5')}</div>
+              <span class="text-[11px] font-semibold text-ink text-center leading-tight">Agregar ingreso</span>
+            </button>
+            <button onclick="App.openMovimientoModal('${c.id}', 'gasto')" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl bg-mintSoft text-emeraldApp flex items-center justify-center shadow-sm">${Utils.icon('minus', 'w-5 h-5')}</div>
+              <span class="text-[11px] font-semibold text-ink text-center leading-tight">Agregar gasto</span>
+            </button>
+            <button onclick="App.openFijosModal('${c.id}')" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl bg-mintSoft text-emeraldApp flex items-center justify-center shadow-sm">${Utils.icon('repeat', 'w-5 h-5')}</div>
+              <span class="text-[11px] font-semibold text-ink text-center leading-tight">Fijos</span>
+            </button>
+            <button onclick="App.openHistorial('${c.id}')" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl bg-mintSoft text-emeraldApp flex items-center justify-center shadow-sm">${Utils.icon('history', 'w-5 h-5')}</div>
+              <span class="text-[11px] font-semibold text-ink text-center leading-tight">Historial</span>
+            </button>
+          </div>
+
+          ${metasCard}
+
+          <!-- Actividad reciente -->
+          <div class="card-surface px-4 pt-4 pb-2">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-bold text-[15px] text-ink">Actividad reciente</h3>
+              <button onclick="App.openHistorial('${c.id}')" class="text-xs font-bold text-emeraldApp">Ver todos</button>
+            </div>
+            <div>${recentHTML || '<div class="text-center text-xs text-muted py-6">No hay movimientos registrados.</div>'}</div>
+          </div>
+
+          <!-- Acciones de pie -->
+          <div class="grid grid-cols-3 gap-2 pb-6">
+            <button onclick="App.openTransferModal('${c.id}')" class="card-surface py-3 px-2 text-xs font-bold text-emeraldApp flex flex-col items-center gap-1">
+              ${Utils.icon('repeat', 'w-4 h-4')}<span>Transferir</span>
+            </button>
+            <button onclick="App.openCuentaFormModal('${c.id}')" class="card-surface py-3 px-2 text-xs font-bold text-ink flex flex-col items-center gap-1">
+              ${Utils.icon('edit', 'w-4 h-4')}<span>Editar</span>
+            </button>
+            <button onclick="App.openEliminarCuentaModal('${c.id}')" class="card-surface py-3 px-2 text-xs font-bold text-red-600 flex flex-col items-center gap-1">
+              ${Utils.icon('trash', 'w-4 h-4')}<span>${c.tipo === 'principal' ? 'Quitar' : 'Eliminar'}</span>
+            </button>
+          </div>
+        </div>`;
+    },
+
+    /* ---------------- SUBVISTA: HISTORIAL Y FILTROS ---------------- */
+    renderHistorialView(cuentaId) {
+      const c = this.getCuenta(cuentaId);
+      if (!c) { this.subview = null; return this.renderInicioView(); }
+      const f = this.historialFilters;
+
+      return `
+        <header class="bg-mintHeader px-4 safe-top-sm pb-3 flex items-center justify-between">
+          <button onclick="App.goBack()" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-ink">${Utils.icon('back', 'w-5 h-5')}</button>
+          <div class="font-extrabold text-[15px] text-ink truncate">Historial • ${Utils.escapeHTML(c.nombre)}</div>
+          <div class="w-10"></div>
+        </header>
+        <div class="px-4 py-3 space-y-3 pb-10">
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">${Utils.icon('search', 'w-4 h-4')}</span>
+            <input id="hist-search" type="text" value="${Utils.escapeHTML(f.search)}" placeholder="Buscar por nombre, categoría o cuenta..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white shadow-sm text-sm font-medium outline-none focus:ring-2 focus:ring-emeraldApp/30">
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            ${[['todo', 'Todo'], ['hoy', 'Hoy'], ['semana', 'Semana'], ['mes', 'Este mes'], ['anio', 'Este año']].map(([k, lbl]) => `
+              <button onclick="App.setHistPreset('${k}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${f.preset === k ? 'bg-emeraldApp text-white' : 'bg-white text-muted'}">${lbl}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="text-[10px] font-bold text-muted block mb-0.5">Desde</label><input id="hist-desde" type="date" value="${f.desde}" class="w-full rounded-xl bg-white px-3 py-2 text-xs font-semibold shadow-sm"></div>
+            <div><label class="text-[10px] font-bold text-muted block mb-0.5">Hasta</label><input id="hist-hasta" type="date" value="${f.hasta}" class="w-full rounded-xl bg-white px-3 py-2 text-xs font-semibold shadow-sm"></div>
+          </div>
+
+          <div class="flex gap-1.5 flex-wrap">
+            ${[['todos', 'Todos'], ['ingreso', 'Ingresos'], ['gasto', 'Gastos']].map(([k, lbl]) => `
+              <button onclick="App.setHistTipo('${k}')" class="px-3 py-1 rounded-full text-xs font-bold ${f.tipo === k ? 'bg-ink text-white' : 'bg-white text-muted'}">${lbl}</button>
+            `).join('')}
+            ${[['todos', 'Fijo/Var'], ['fijo', 'Solo fijos'], ['variable', 'Solo variables']].map(([k, lbl]) => `
+              <button onclick="App.setHistFijeza('${k}')" class="px-3 py-1 rounded-full text-xs font-bold ${f.fijeza === k ? 'bg-amber-500 text-ink' : 'bg-white text-muted'}">${lbl}</button>
+            `).join('')}
+          </div>
+
+          <div id="hist-results"></div>
+        </div>`;
+    },
+
+    bindHistorialInputs() {
+      const searchEl = document.getElementById('hist-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', (e) => {
+          this.historialFilters.search = e.target.value;
+          this.updateHistorialResults();
+        });
+      }
+      const dEl = document.getElementById('hist-desde');
+      const hEl = document.getElementById('hist-hasta');
+      if (dEl) dEl.addEventListener('change', (e) => {
+        if (this.historialFilters.hasta && e.target.value && e.target.value > this.historialFilters.hasta) {
+          this.toast('La fecha "Desde" no puede ser mayor que "Hasta"', 'error');
+          e.target.value = this.historialFilters.desde;
+          return;
+        }
+        this.historialFilters.preset = 'custom';
+        this.historialFilters.desde = e.target.value;
+        this.updateHistorialResults();
+      });
+      if (hEl) hEl.addEventListener('change', (e) => {
+        if (this.historialFilters.desde && e.target.value && e.target.value < this.historialFilters.desde) {
+          this.toast('La fecha "Hasta" no puede ser menor que "Desde"', 'error');
+          e.target.value = this.historialFilters.hasta;
+          return;
+        }
+        this.historialFilters.preset = 'custom';
+        this.historialFilters.hasta = e.target.value;
+        this.updateHistorialResults();
+      });
+      this.updateHistorialResults();
+    },
+
+    setHistPreset(preset) {
+      const today = Utils.todayISO();
+      let desde = '', hasta = '';
+      if (preset === 'hoy') { desde = today; hasta = today; }
+      else if (preset === 'semana') { desde = Utils.startOfWeekISO(); hasta = today; }
+      else if (preset === 'mes') { const r = Utils.currentMonthRange(); desde = r.start; hasta = r.end; }
+      else if (preset === 'anio') { const y = today.slice(0, 4); desde = `${y}-01-01`; hasta = `${y}-12-31`; }
+      this.historialFilters = { ...this.historialFilters, preset, desde, hasta };
+      this.render();
+    },
+
+    setHistTipo(tipo) { this.historialFilters.tipo = tipo; this.render(); },
+    setHistFijeza(fijeza) { this.historialFilters.fijeza = fijeza; this.render(); },
+
+    updateHistorialResults() {
+      const box = document.getElementById('hist-results');
+      if (!box || !this.subview) return;
+      const c = this.getCuenta(this.subview.cuentaId);
+      if (!c) return;
+      const f = this.historialFilters;
+      const q = f.search.trim().toLowerCase();
+
+      const filtered = c.obtenerMovimientos(this.state.movimientos).filter(m => {
+        if (f.tipo !== 'todos' && m.tipo !== f.tipo) return false;
+        if (f.fijeza === 'fijo' && !m.esFijo) return false;
+        if (f.fijeza === 'variable' && m.esFijo) return false;
+        if (f.desde && m.fecha < f.desde) return false;
+        if (f.hasta && m.fecha > f.hasta) return false;
+        if (q) {
+          const originName = this.getCuenta(m.cuentaId)?.nombre || '';
+          const hay = `${m.nombre} ${m.categoria || ''} ${originName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const ing = filtered.filter(m => m.tipo === 'ingreso' && !(c.tipo === 'principal' && m.esTransferencia)).reduce((s, m) => s + m.montoCents, 0);
+      const gas = filtered.filter(m => m.tipo === 'gasto' && !(c.tipo === 'principal' && m.esTransferencia)).reduce((s, m) => s + m.montoCents, 0);
+      const neto = ing - gas;
+
+      box.innerHTML = `
+        <div class="card-surface p-3.5 grid grid-cols-3 gap-2 text-center mb-3">
+          <div><div class="text-[10px] text-muted">Ingresos</div><div class="text-xs font-extrabold text-emeraldApp tabular-nums">${Utils.formatCents(ing)}</div></div>
+          <div><div class="text-[10px] text-muted">Gastos</div><div class="text-xs font-extrabold text-ink tabular-nums">${Utils.formatCents(gas)}</div></div>
+          <div><div class="text-[10px] text-muted">Neto</div><div class="text-xs font-extrabold ${neto < 0 ? 'text-red-600' : 'text-emeraldApp'} tabular-nums">${Utils.formatCents(neto, { showSign: true })}</div></div>
+        </div>
+        <div class="card-surface px-4 py-1">
+          ${filtered.length ? filtered.map(m => {
+            const origin = c.tipo === 'principal' ? this.getCuenta(m.cuentaId) : null;
+            return `
+              <button onclick="App.openMovimientoModal('${m.cuentaId}', '${m.tipo}', '', 0, '${m.id}')" class="w-full flex items-center justify-between gap-3 py-3 border-b border-slate-100 last:border-0 text-left">
+                <div class="min-w-0">
+                  <div class="font-semibold text-sm text-ink truncate">${Utils.escapeHTML(m.nombre)}</div>
+                  <div class="text-[11px] text-muted flex flex-wrap gap-1.5 mt-0.5">
+                    <span>${Utils.formatDateES(m.fecha)}</span>
+                    <span>• ${Utils.escapeHTML(m.categoria || 'Otros')}</span>
+                    ${m.esFijo ? '<span class="px-1.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Fijo</span>' : ''}
+                    ${origin ? `<span class="px-1.5 rounded bg-mintSoft text-emeraldDark font-bold text-[10px]">${Utils.escapeHTML(origin.nombre)}</span>` : ''}
+                  </div>
+                </div>
+                <div class="text-sm font-extrabold tabular-nums shrink-0 ${m.tipo === 'ingreso' ? 'text-emeraldApp' : 'text-ink'}">
+                  ${Utils.formatCents(m.tipo === 'ingreso' ? m.montoCents : -m.montoCents, { showSign: true })}
+                </div>
+              </button>`;
+          }).join('') : '<div class="text-center text-xs text-muted py-8">Sin resultados con esos filtros.</div>'}
+        </div>`;
+    },
+
+    /* ---------------- MODALES: REGISTRO RÁPIDO, MOVIMIENTOS, CUENTAS, METAS ---------------- */
+    openQuickActionModal() {
+      const cta = this.getCuenta(this.state.ultimaCuentaId) || this.cuentasObj[0];
+      if (!cta) return this.openCuentaFormModal();
+      this.openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-ink">Acción rápida</h3>
+            <span class="text-xs font-bold text-emeraldApp bg-mintSoft px-2.5 py-1 rounded-full">${Utils.escapeHTML(cta.nombre)}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="App.openMovimientoModal('${cta.id}', 'ingreso')" class="p-4 rounded-2xl bg-mintSoft text-emeraldApp font-bold text-sm flex flex-col items-center gap-2">${Utils.icon('plus', 'w-6 h-6')}<span>Nuevo ingreso</span></button>
+            <button onclick="App.openMovimientoModal('${cta.id}', 'gasto')" class="p-4 rounded-2xl bg-slate-100 text-ink font-bold text-sm flex flex-col items-center gap-2">${Utils.icon('minus', 'w-6 h-6')}<span>Nuevo gasto</span></button>
+          </div>
+          <button onclick="App.openTransferModal('${cta.id}')" class="w-full py-3 rounded-2xl border border-emeraldApp/30 text-emeraldApp font-bold text-sm flex items-center justify-center gap-2">${Utils.icon('repeat', 'w-4 h-4')}<span>Transferir entre cuentas</span></button>
+          <button onclick="App.closeModal()" class="w-full py-2.5 text-sm font-semibold text-muted">Cancelar</button>
+        </div>`);
+    },
+
+    openMovimientoModal(cuentaId, tipo = 'ingreso', preNombre = '', preCents = 0, editId = null) {
+      const existing = editId ? this.state.movimientos.find(m => m.id === editId) : null;
+      const actualTipo = existing ? existing.tipo : tipo;
+      const actualCuentaId = existing ? existing.cuentaId : cuentaId;
+      const cats = actualTipo === 'ingreso' ? CATEGORIAS_INGRESO : CATEGORIAS_GASTO;
+      const valMonto = existing ? (existing.montoCents / 100).toFixed(2) : (preCents > 0 ? (preCents / 100).toFixed(2) : '');
+
+      this.openModal(`
+        <form onsubmit="App.submitMovimiento(event, '${editId || ''}')" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-ink">${existing ? 'Editar' : 'Registrar'} ${actualTipo === 'ingreso' ? 'ingreso' : 'gasto'}</h3>
+            <button type="button" onclick="App.closeModal()" class="text-sm text-muted font-bold">✕</button>
+          </div>
+          <input type="hidden" id="mov-tipo" value="${actualTipo}">
+          <div>
+            <label class="text-[11px] font-bold text-muted block mb-1">Cuenta</label>
+            <select id="mov-cuenta" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+              ${this.cuentasObj.map(c => `<option value="${c.id}" ${c.id === actualCuentaId ? 'selected' : ''}>${Utils.escapeHTML(c.nombre)} (*${Utils.escapeHTML(c.alias)})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-muted block mb-1">Nombre / Concepto</label>
+            <input id="mov-nombre" required type="text" value="${Utils.escapeHTML(existing ? existing.nombre : preNombre)}" placeholder="Ej: Supermercado, Salario..." class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Monto (RD$)</label>
+              <input id="mov-monto" required type="text" inputmode="decimal" value="${valMonto}" placeholder="0.00" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-extrabold tabular-nums bg-bgApp">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Fecha</label>
+              <input id="mov-fecha" required type="date" value="${existing ? existing.fecha : Utils.todayISO()}" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Categoría</label>
+              <select id="mov-cat" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold bg-bgApp">
+                ${cats.map(cat => `<option value="${cat}" ${existing?.categoria === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+              </select>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-bold text-ink mt-4 cursor-pointer">
+              <input id="mov-fijo" type="checkbox" ${existing?.esFijo ? 'checked' : ''} class="w-4 h-4 accent-emeraldApp">
+              Es ${actualTipo === 'ingreso' ? 'ingreso' : 'gasto'} fijo
+            </label>
+          </div>
+          <div class="flex gap-2 pt-2">
+            ${existing ? `<button type="button" onclick="App.deleteMovimiento('${existing.id}')" class="px-4 py-3 rounded-xl bg-red-50 text-red-600 font-bold text-sm">${Utils.icon('trash', 'w-4 h-4')}</button>` : ''}
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-emeraldApp text-white font-bold text-sm shadow-md">Guardar</button>
+          </div>
+        </form>`);
+    },
+
+    submitMovimiento(e, editId) {
+      e.preventDefault();
+      const tipo = document.getElementById('mov-tipo').value;
+      const cuentaId = document.getElementById('mov-cuenta').value;
+      const nombre = document.getElementById('mov-nombre').value.trim();
+      const montoCents = Utils.parseAmountToCents(document.getElementById('mov-monto').value);
+      const fecha = document.getElementById('mov-fecha').value || Utils.todayISO();
+      const categoria = document.getElementById('mov-cat').value;
+      const esFijo = document.getElementById('mov-fijo').checked;
+
+      if (!nombre) return this.toast('Escribe un nombre para el movimiento', 'error');
+      if (!Number.isFinite(montoCents) || montoCents <= 0) return this.toast('El monto debe ser mayor a RD$ 0.00', 'error');
+
+      const cta = this.getCuenta(cuentaId);
+      if (tipo === 'gasto' && cta && !editId) {
+        const balActual = cta.calcularBalanceCents(this.state.movimientos);
+        if (balActual - montoCents < 0) {
+          this.toast('Aviso: Esta cuenta quedará en saldo negativo', 'warn');
+        }
+      }
+
+      if (editId) {
+        const idx = this.state.movimientos.findIndex(m => m.id === editId);
+        if (idx >= 0) {
+          this.state.movimientos[idx] = { ...this.state.movimientos[idx], cuentaId, tipo, nombre, montoCents, fecha, categoria, esFijo };
+        }
+      } else {
+        this.state.movimientos.push({
+          id: Utils.uid('mov'), cuentaId, tipo, esFijo, esTransferencia: false,
+          nombre, categoria, montoCents, fecha, createdAt: Date.now()
+        });
+      }
+
+      this.state.ultimaCuentaId = cuentaId;
+      this.saveState();
+      this.closeModal();
+      this.toast(editId ? 'Movimiento actualizado' : 'Movimiento registrado');
+      this.render();
+    },
+
+    deleteMovimiento(id) {
+      this.state.movimientos = this.state.movimientos.filter(m => m.id !== id);
+      this.saveState();
+      this.closeModal();
+      this.toast('Movimiento eliminado');
+      this.render();
+    },
+
+    openFijosModal(cuentaId) {
+      const c = this.getCuenta(cuentaId);
+      if (!c) return;
+      const fijos = c.obtenerMovimientos(this.state.movimientos).filter(m => m.esFijo);
+      this.openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-ink">Ingresos y gastos fijos</h3>
+            <button onclick="App.closeModal()" class="text-sm text-muted font-bold">✕</button>
+          </div>
+          <div class="space-y-2 max-h-[50dvh] overflow-y-auto">
+            ${fijos.length ? fijos.map(m => `
+              <div class="p-3 rounded-2xl bg-bgApp flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-sm text-ink">${Utils.escapeHTML(m.nombre)}</div>
+                  <div class="text-[11px] text-muted">${Utils.formatDateES(m.fecha)} • ${m.tipo === 'ingreso' ? 'Ingreso fijo' : 'Gasto fijo'}</div>
+                </div>
+                <div class="font-extrabold text-sm tabular-nums ${m.tipo === 'ingreso' ? 'text-emeraldApp' : 'text-ink'}">${Utils.formatCents(m.montoCents)}</div>
+              </div>`).join('') : '<div class="text-center text-xs text-muted py-6">No tienes movimientos fijos en esta cuenta.</div>'}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="App.openMovimientoModal('${c.id}', 'ingreso')" class="py-2.5 rounded-xl bg-mintSoft text-emeraldApp font-bold text-xs">+ Ingreso fijo</button>
+            <button onclick="App.openMovimientoModal('${c.id}', 'gasto')" class="py-2.5 rounded-xl bg-slate-100 text-ink font-bold text-xs">+ Gasto fijo</button>
+          </div>
+        </div>`);
+    },
+
+    openTransferModal(origenId) {
+      if (this.cuentasObj.length < 2) return this.toast('Necesitas al menos 2 cuentas para transferir', 'warn');
+      this.openModal(`
+        <form onsubmit="App.submitTransfer(event)" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-ink">Transferir entre cuentas</h3>
+            <button type="button" onclick="App.closeModal()" class="text-sm text-muted font-bold">✕</button>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-muted block mb-1">Cuenta origen</label>
+            <select id="tr-origen" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+              ${this.cuentasObj.map(c => `<option value="${c.id}" ${c.id === origenId ? 'selected' : ''}>${Utils.escapeHTML(c.nombre)} (*${Utils.escapeHTML(c.alias)})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-muted block mb-1">Cuenta destino</label>
+            <select id="tr-destino" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+              ${this.cuentasObj.map(c => `<option value="${c.id}" ${c.id !== origenId ? 'selected' : ''}>${Utils.escapeHTML(c.nombre)} (*${Utils.escapeHTML(c.alias)})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-muted block mb-1">Monto (RD$)</label>
+            <input id="tr-monto" required type="text" inputmode="decimal" placeholder="0.00" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-extrabold tabular-nums bg-bgApp">
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emeraldApp text-white font-bold text-sm">Realizar transferencia</button>
+        </form>`);
+    },
+
+    submitTransfer(e) {
+      e.preventDefault();
+      const oId = document.getElementById('tr-origen').value;
+      const dId = document.getElementById('tr-destino').value;
+      const montoCents = Utils.parseAmountToCents(document.getElementById('tr-monto').value);
+      if (oId === dId) return this.toast('Elige cuentas diferentes', 'error');
+      if (!Number.isFinite(montoCents) || montoCents <= 0) return this.toast('Monto inválido', 'error');
+      const o = this.getCuenta(oId);
+      const d = this.getCuenta(dId);
+      const now = Date.now();
+      const fecha = Utils.todayISO();
+      this.state.movimientos.push(
+        { id: Utils.uid('tr'), cuentaId: oId, tipo: 'gasto', esFijo: false, esTransferencia: true, nombre: `Transferencia a ${d.nombre}`, categoria: 'Transferencia', montoCents, fecha, createdAt: now },
+        { id: Utils.uid('tr'), cuentaId: dId, tipo: 'ingreso', esFijo: false, esTransferencia: true, nombre: `Transferencia desde ${o.nombre}`, categoria: 'Transferencia', montoCents, fecha, createdAt: now + 1 }
+      );
+      this.saveState();
+      this.closeModal();
+      this.toast('Transferencia completada');
+      this.render();
+    },
+
+    openCuentaFormModal(editId = null, defaultTipo = 'corriente') {
+      const existing = editId ? this.getCuenta(editId) : null;
+      const tienePrincipal = Boolean(this.getPrincipal());
+      this.openModal(`
+        <form onsubmit="App.submitCuenta(event, '${editId || ''}')" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-ink">${existing ? 'Editar cuenta' : 'Nueva cuenta'}</h3>
+            <button type="button" onclick="App.closeModal()" class="text-sm text-muted font-bold">✕</button>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-muted block mb-1">Nombre de la cuenta</label>
+            <input id="cta-nombre" required type="text" value="${Utils.escapeHTML(existing ? existing.nombre : '')}" placeholder="Ej: Vacaciones, Efectivo..." class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Tipo</label>
+              <select id="cta-tipo" ${existing ? 'disabled' : ''} class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+                ${(!tienePrincipal || existing?.tipo === 'principal') ? `<option value="principal" ${(existing?.tipo || defaultTipo) === 'principal' ? 'selected' : ''}>Principal</option>` : ''}
+                <option value="corriente" ${(existing?.tipo || defaultTipo) === 'corriente' ? 'selected' : ''}>Corriente</option>
+                <option value="ahorro" ${(existing?.tipo || defaultTipo) === 'ahorro' ? 'selected' : ''}>De ahorro</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Alias (4 dígitos)</label>
+              <input id="cta-alias" maxlength="4" type="text" value="${Utils.escapeHTML(existing ? existing.alias : String(Math.floor(1000 + Math.random() * 9000)))}" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-bold tabular-nums bg-bgApp">
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emeraldApp text-white font-bold text-sm">Guardar cuenta</button>
+        </form>`);
+    },
+
+    submitCuenta(e, editId) {
+      e.preventDefault();
+      const nombre = document.getElementById('cta-nombre').value.trim();
+      const alias = document.getElementById('cta-alias').value.trim().slice(0, 4) || '0000';
+      if (!nombre) return this.toast('Escribe un nombre', 'error');
+
+      if (editId) {
+        const c = this.getCuenta(editId);
+        if (c) { c.nombre = nombre; c.alias = alias; }
+      } else {
+        const tipo = document.getElementById('cta-tipo').value;
+        if (tipo === 'principal' && this.getPrincipal()) {
+          return this.toast('Solo puede existir una cuenta Principal', 'error');
+        }
+        const nuevo = hydrateCuenta({ id: Utils.uid('cta'), nombre, tipo, alias, metas: [] });
+        this.cuentasObj.push(nuevo);
+        this.state.ultimaCuentaId = nuevo.id;
+      }
+      this.saveState();
+      this.closeModal();
+      this.toast(editId ? 'Cuenta actualizada' : 'Cuenta creada');
+      this.render();
+    },
+
+    openEliminarCuentaModal(cuentaId) {
+      const c = this.getCuenta(cuentaId);
+      if (!c) return;
+      const isPrincipal = c.tipo === 'principal';
+      this.openModal(`
+        <div class="space-y-3">
+          <h3 class="text-lg font-extrabold text-ink">${isPrincipal ? 'Quitar Cuenta Principal' : 'Eliminar cuenta'}</h3>
+          <p class="text-xs text-muted">${isPrincipal
+            ? 'Las subcuentas NO se borrarán. Puedes volver a crear una Cuenta Principal cuando quieras.'
+            : 'Se eliminará la cuenta junto con sus movimientos directos.'}</p>
+          <div class="flex gap-2 pt-2">
+            <button onclick="App.closeModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-ink font-bold text-sm">Cancelar</button>
+            <button onclick="App.confirmEliminarCuenta('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-bold text-sm">${isPrincipal ? 'Quitar Principal' : 'Eliminar'}</button>
+          </div>
+        </div>`);
+    },
+
+    confirmEliminarCuenta(cuentaId) {
+      const c = this.getCuenta(cuentaId);
+      if (!c) return;
+      this.cuentasObj = this.cuentasObj.filter(x => x.id !== cuentaId);
+      this.state.movimientos = this.state.movimientos.filter(m => m.cuentaId !== cuentaId);
+      if (this.state.ultimaCuentaId === cuentaId) this.state.ultimaCuentaId = this.cuentasObj[0]?.id || null;
+      this.saveState();
+      this.closeModal();
+      this.subview = null;
+      this.toast(c.tipo === 'principal' ? 'Cuenta Principal quitada' : 'Cuenta eliminada');
+      this.render();
+    },
+
+    openMetaFormModal(cuentaId, metaId = null) {
+      const c = this.getCuenta(cuentaId);
+      if (!c || c.tipo !== 'ahorro') return;
+      const existing = metaId ? c.metas.find(m => m.id === metaId) : null;
+      this.openModal(`
+        <form onsubmit="App.submitMeta(event, '${cuentaId}', '${metaId || ''}')" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-ink">${existing ? 'Editar meta' : 'Nueva meta'}</h3>
+            <button type="button" onclick="App.closeModal()" class="text-sm text-muted font-bold">✕</button>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-muted block mb-1">Nombre de la meta</label>
+            <input id="meta-nombre" required type="text" value="${Utils.escapeHTML(existing ? existing.nombre : '')}" placeholder="Ej: Viaje, Laptop..." class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Objetivo (RD$)</label>
+              <input id="meta-obj" required type="text" inputmode="decimal" value="${existing ? (existing.montoObjetivoCents / 100).toFixed(2) : ''}" placeholder="15,000.00" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-bold tabular-nums bg-bgApp">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Aporte fijo (RD$)</label>
+              <input id="meta-fijo" type="text" inputmode="decimal" value="${existing ? (existing.montoFijoGuardarCents / 100).toFixed(2) : '0.00'}" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-bold tabular-nums bg-bgApp">
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-muted block mb-1">Frecuencia del aporte</label>
+            <select id="meta-freq" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold bg-bgApp">
+              <option value="diario" ${existing?.frecuenciaFijo === 'diario' ? 'selected' : ''}>Diario</option>
+              <option value="semanal" ${existing?.frecuenciaFijo === 'semanal' ? 'selected' : ''}>Semanal</option>
+              <option value="quincenal" ${existing?.frecuenciaFijo === 'quincenal' ? 'selected' : ''}>Quincenal</option>
+              <option value="mensual" ${(!existing || existing?.frecuenciaFijo === 'mensual') ? 'selected' : ''}>Mensual</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emeraldApp text-white font-bold text-sm">Guardar meta</button>
+        </form>`);
+    },
+
+    submitMeta(e, cuentaId, metaId) {
+      e.preventDefault();
+      const c = this.getCuenta(cuentaId);
+      if (!c) return;
+      const nombre = document.getElementById('meta-nombre').value.trim();
+      const objCents = Utils.parseAmountToCents(document.getElementById('meta-obj').value);
+      const fijoCents = Utils.parseAmountToCents(document.getElementById('meta-fijo').value) || 0;
+      const freq = document.getElementById('meta-freq').value;
+      if (!nombre || !Number.isFinite(objCents) || objCents <= 0) return this.toast('Verifica el nombre y monto objetivo', 'error');
+
+      if (metaId) {
+        const m = c.metas.find(x => x.id === metaId);
+        if (m) { m.nombre = nombre; m.montoObjetivoCents = objCents; m.montoFijoGuardarCents = Math.max(0, fijoCents); m.frecuenciaFijo = freq; }
+      } else {
+        const hasAnyFav = Boolean(this.getMetaFavorita());
+        c.metas.push({ id: Utils.uid('meta'), nombre, montoObjetivoCents: objCents, montoFijoGuardarCents: Math.max(0, fijoCents), frecuenciaFijo: freq, esPrincipal: !hasAnyFav });
+      }
+      this.saveState();
+      this.closeModal();
+      this.toast('Meta guardada');
+      this.render();
+    },
+
+    openGestorCuentasModal() {
+      const list = this.cuentasObj.map(c => `
+        <button onclick="App.closeModal(); App.openDetalle('${c.id}')" class="w-full p-3 rounded-2xl bg-bgApp flex items-center justify-between text-left">
+          <div>
+            <div class="font-bold text-sm text-ink">${Utils.escapeHTML(c.nombre)} <span class="text-muted text-xs">*${Utils.escapeHTML(c.alias)}</span></div>
+            <div class="text-[11px] text-emeraldApp font-semibold capitalize">${c.tipo}</div>
+          </div>
+          <div class="font-extrabold text-sm tabular-nums text-ink">${Utils.formatCents(c.calcularBalanceCents(this.state.movimientos), { hideBalances: this.state.ocultarSaldos })}</div>
+        </button>`).join('');
+
+      this.openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-ink">Gestor de cuentas</h3>
+            <button onclick="App.closeModal()" class="text-sm text-muted font-bold">✕</button>
+          </div>
+          <div class="space-y-2 max-h-[38dvh] overflow-y-auto">${list}</div>
+          <button onclick="App.openCuentaFormModal()" class="w-full py-2.5 rounded-xl bg-emeraldApp text-white font-bold text-sm">+ Nueva cuenta</button>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+            <button onclick="App.exportJSON()" class="py-2 rounded-xl bg-mintSoft text-emeraldApp font-bold text-xs flex items-center justify-center gap-1">${Utils.icon('download', 'w-4 h-4')}Exportar JSON</button>
+            <label class="py-2 rounded-xl bg-mintSoft text-emeraldApp font-bold text-xs flex items-center justify-center gap-1 cursor-pointer">
+              ${Utils.icon('upload', 'w-4 h-4')}Importar JSON
+              <input type="file" accept=".json,application/json" class="hidden" onchange="App.importJSON(event)">
+            </label>
+            <button onclick="App.resetState('empty')" class="py-2 rounded-xl bg-slate-100 text-ink font-bold text-xs">Empezar en cero</button>
+            <button onclick="App.resetState('demo')" class="py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">Cargar demo</button>
+          </div>
+        </div>`);
+    },
+
+    exportJSON() {
+      const blob = new Blob([JSON.stringify(this.state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `girasol-finanzas-respaldo-${Utils.todayISO()}.json`;
+      a.click();
+      this.toast('Respaldo JSON descargado');
+    },
+
+    importJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.cuentas) || !Array.isArray(parsed.movimientos)) throw new Error('Formato inválido');
+          this.state = parsed;
+          this.hydrateAll();
+          this.saveState();
+          this.closeModal();
+          this.toast('Respaldo importado correctamente');
+          this.render();
+        } catch (err) {
+          this.toast('El archivo JSON no es válido', 'error');
+        }
+      };
+      reader.readAsText(file);
+    },
+
+    resetState(mode) {
+      this.state = mode === 'demo' ? createDemoState() : createEmptyState();
+      this.hydrateAll();
+      this.saveState();
+      this.subview = null;
+      this.closeModal();
+      this.toast(mode === 'demo' ? 'Datos demo cargados' : 'App reiniciada en cero');
+      this.render();
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
