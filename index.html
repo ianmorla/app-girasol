@@ -636,6 +636,7 @@
 
   function userCacheKey(userId) { return `girasol_offline_data_${userId}`; }
   function userDirtyKey(userId) { return `girasol_offline_dirty_${userId}`; }
+  function userUpdatedKey(userId) { return `girasol_offline_updated_${userId}`; }
 
   function createEmptyState() {
     return {
@@ -685,6 +686,8 @@
     supportMessages: [],
     supportThreads: [], // Para admin: lista de perfiles con mensajes
     supportChannel: null,
+    dataChannel: null,
+    lastPushedAt: null,
     activeReportUserId: null,
 
     historialFilters: {
@@ -695,6 +698,11 @@
       this.registerManifestAndSW();
       window.addEventListener('online', () => this.handleOnline());
       window.addEventListener('offline', () => this.handleOffline());
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && this.sessionUser && this.isOnline && supabaseClient) {
+          this.syncWithCloud({ silent: true });
+        }
+      });
 
       if (!supabaseClient) {
         // Modo sin configurar Supabase todavía: mostrar pantalla de configuración/login
@@ -750,8 +758,9 @@
     async handleOnline() {
       this.isOnline = true;
       if (this.sessionUser) {
-        this.toast('Conexión recuperada. Actualizando desde la nube...');
-        await this.pullDataFromCloud(this.sessionUser.id);
+        this.toast('Conexión recuperada. Sincronizando...');
+        await this.syncWithCloud({ silent: false });
+        this.ensureDataRealtime(this.sessionUser.id);
       }
       this.render();
     },
@@ -779,6 +788,7 @@
         await this.loadUserData(user.id);
       }
 
+      this.ensureDataRealtime(user.id);
       this.subview = null;
       this.currentTab = 'inicio';
       this.render();
@@ -871,6 +881,38 @@
       }
     },
 
+    ensureDataRealtime(userId) {
+      if (!supabaseClient || !userId) return;
+      if (this.dataChannel) {
+        supabaseClient.removeChannel(this.dataChannel);
+        this.dataChannel = null;
+      }
+      this.dataChannel = supabaseClient
+        .channel(`girasol-data-rt-${userId}`)
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'user_app_data', filter: `user_id=eq.${userId}` },
+          (payload) => {
+            const row = payload.new;
+            if (!row || !row.data || !Object.keys(row.data).length) return;
+            // Ignorar el eco de nuestra propia subida
+            if (row.updated_at && this.lastPushedAt && row.updated_at === this.lastPushedAt) return;
+            const remoteTs = row.updated_at ? Date.parse(row.updated_at) : 0;
+            const localTs = Number(localStorage.getItem(userUpdatedKey(userId)) || 0);
+            if (remoteTs && remoteTs <= localTs) return;
+
+            this.state = ensureStateDefaults(row.data);
+            this.hydrateAll();
+            localStorage.setItem(userCacheKey(userId), JSON.stringify(this.state));
+            if (remoteTs) localStorage.setItem(userUpdatedKey(userId), String(remoteTs));
+            localStorage.removeItem(userDirtyKey(userId));
+            this.syncStatus = 'synced';
+            this.render();
+          }
+        )
+        .subscribe();
+    },
+
     async loadUserData(userId) {
       // 1. Cargar caché local primero (offline-first)
       let localData = null;
@@ -878,8 +920,6 @@
         const raw = localStorage.getItem(userCacheKey(userId));
         if (raw) localData = ensureStateDefaults(JSON.parse(raw));
       } catch (_) {}
-
-      const isDirty = localStorage.getItem(userDirtyKey(userId)) === '1';
 
       if (localData) {
         this.state = localData;
@@ -889,20 +929,20 @@
         this.hydrateAll();
       }
 
-      // 2. Sincronizar con Supabase si hay conexión: la nube SIEMPRE sobrescribe al local al abrir
+      // 2. Reconciliar con Supabase usando marcas de tiempo (el último cambio gana)
       if (this.isOnline && supabaseClient) {
-        await this.pullDataFromCloud(userId);
+        await this.syncWithCloud({ silent: true });
       } else {
         this.syncStatus = 'offline';
       }
     },
 
-    async pullDataFromCloud(userId) {
+    async pullDataFromCloud(userId, { silent = true } = {}) {
       this.syncStatus = 'syncing';
       try {
         const { data, error } = await supabaseClient
           .from('user_app_data')
-          .select('data')
+          .select('data, updated_at')
           .eq('user_id', userId)
           .maybeSingle();
         if (error) throw error;
@@ -910,19 +950,20 @@
           this.state = ensureStateDefaults(data.data);
           this.hydrateAll();
           localStorage.setItem(userCacheKey(userId), JSON.stringify(this.state));
+          if (data.updated_at) localStorage.setItem(userUpdatedKey(userId), String(Date.parse(data.updated_at)));
           localStorage.removeItem(userDirtyKey(userId));
         } else {
-          // Primera vez en la nube: crear registro inicial
-          await this.pushDataToCloud(userId);
+          await this.pushDataToCloud(userId, { silent });
         }
         this.syncStatus = 'synced';
       } catch (e) {
         console.warn('Error descargando datos:', e);
         this.syncStatus = this.isOnline ? 'error' : 'offline';
+        if (!silent) this.toast(`Error de nube (lectura): ${e.message || e}`, 'error');
       }
     },
 
-    async pushDataToCloud(userId) {
+    async pushDataToCloud(userId, { silent = true } = {}) {
       if (!this.isOnline || !supabaseClient) {
         localStorage.setItem(userDirtyKey(userId), '1');
         this.syncStatus = 'offline';
@@ -930,27 +971,69 @@
       }
       this.syncStatus = 'syncing';
       try {
+        const nowIso = new Date().toISOString();
+        this.lastPushedAt = nowIso;
         const payload = {
           user_id: userId,
           data: this.state,
-          updated_at: new Date().toISOString()
+          updated_at: nowIso
         };
         const { error } = await supabaseClient.from('user_app_data').upsert(payload);
         if (error) throw error;
+        localStorage.setItem(userUpdatedKey(userId), String(Date.parse(nowIso)));
         localStorage.removeItem(userDirtyKey(userId));
         this.syncStatus = 'synced';
+        if (!silent) this.toast('Sincronizado con la nube');
       } catch (e) {
         console.warn('Error subiendo datos:', e);
         localStorage.setItem(userDirtyKey(userId), '1');
         this.syncStatus = this.isOnline ? 'error' : 'offline';
+        this.toast(`Error al subir a la nube: ${e.message || e}`, 'error');
       }
     },
 
-    async syncWithCloud() {
+    async syncWithCloud({ silent = false } = {}) {
       if (!this.sessionUser || !this.isOnline || !supabaseClient) return;
-      await this.pushDataToCloud(this.sessionUser.id);
-      if (this.syncStatus === 'synced') {
-        this.toast('Datos locales subidos a la nube');
+      const userId = this.sessionUser.id;
+      const isDirty = localStorage.getItem(userDirtyKey(userId)) === '1';
+      const localTs = Number(localStorage.getItem(userUpdatedKey(userId)) || 0);
+
+      this.syncStatus = 'syncing';
+      try {
+        const { data, error } = await supabaseClient
+          .from('user_app_data')
+          .select('data, updated_at')
+          .eq('user_id', userId)
+          .maybeSingle();
+        if (error) throw error;
+
+        if (!data || !data.data || !Object.keys(data.data).length) {
+          await this.pushDataToCloud(userId, { silent });
+        } else {
+          const remoteTs = data.updated_at ? Date.parse(data.updated_at) : 0;
+          if (isDirty && localTs > remoteTs) {
+            // El cambio local es más reciente: subir a la nube
+            await this.pushDataToCloud(userId, { silent });
+          } else if (remoteTs > localTs) {
+            // La nube tiene un cambio más reciente: descargar y aplicar
+            this.state = ensureStateDefaults(data.data);
+            this.hydrateAll();
+            localStorage.setItem(userCacheKey(userId), JSON.stringify(this.state));
+            localStorage.setItem(userUpdatedKey(userId), String(remoteTs));
+            localStorage.removeItem(userDirtyKey(userId));
+            this.syncStatus = 'synced';
+            if (!silent) this.toast('Datos actualizados desde la nube');
+          } else if (isDirty) {
+            await this.pushDataToCloud(userId, { silent });
+          } else {
+            this.syncStatus = 'synced';
+            if (!silent) this.toast('Ya estás al día con la nube');
+          }
+        }
+      } catch (e) {
+        console.warn('Error sincronizando:', e);
+        this.syncStatus = this.isOnline ? 'error' : 'offline';
+        if (!silent) this.toast(`Error al sincronizar: ${e.message || e}`, 'error');
       }
       this.render();
     },
@@ -959,6 +1042,10 @@
       if (this.supportChannel && supabaseClient) {
         supabaseClient.removeChannel(this.supportChannel);
         this.supportChannel = null;
+      }
+      if (this.dataChannel && supabaseClient) {
+        supabaseClient.removeChannel(this.dataChannel);
+        this.dataChannel = null;
       }
       this.sessionUser = null;
       this.profile = null;
@@ -991,6 +1078,7 @@
       try {
         this.state.cuentas = this.cuentasObj.length ? this.cuentasObj.map(c => c.toJSON()) : this.state.cuentas;
         localStorage.setItem(userCacheKey(this.sessionUser.id), JSON.stringify(this.state));
+        localStorage.setItem(userUpdatedKey(this.sessionUser.id), String(Date.now()));
         localStorage.setItem(userDirtyKey(this.sessionUser.id), '1');
 
         clearTimeout(this.syncTimer);
